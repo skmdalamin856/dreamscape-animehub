@@ -61,7 +61,7 @@ function Row({
 }
 
 function Index() {
-  const featured = animeList[4];
+  const featured = animeList[4]!;
 
   return (
     <>

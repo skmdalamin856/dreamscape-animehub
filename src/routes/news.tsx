@@ -23,7 +23,7 @@ export const Route = createFileRoute("/news")({
 const categories = ["All", "Release", "Interview", "Manga", "Industry", "Movies", "Games"];
 
 function News() {
-  const [lead, ...rest] = newsItems;
+  const [lead, ...rest] = newsItems as [typeof newsItems[number], ...typeof newsItems];
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
