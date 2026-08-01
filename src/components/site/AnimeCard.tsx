@@ -1,9 +1,11 @@
 import { Star, Play } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import type { Anime } from "@/data/anime";
 
 export function AnimeCard({ anime }: { anime: Anime }) {
   return (
     <article className="group glow-hover relative overflow-hidden rounded-2xl bg-card">
+      <Link to="/anime/$id" params={{ id: anime.id }} aria-label={`View details for ${anime.title}`}>
       <div className="relative aspect-[2/3] overflow-hidden">
         <img
           src={anime.poster}
@@ -36,6 +38,7 @@ export function AnimeCard({ anime }: { anime: Anime }) {
           </span>
         </div>
       </div>
+      </Link>
     </article>
   );
 }
