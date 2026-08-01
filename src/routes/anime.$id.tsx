@@ -123,7 +123,7 @@ function AnimeDetail() {
               </p>
 
               <div className="mt-5 flex flex-wrap gap-2">
-                {anime.genres.map((g) => (
+                {anime.genres.map((g: string) => (
                   <span key={g} className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground">
                     {g}
                   </span>

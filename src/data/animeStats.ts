@@ -10,7 +10,7 @@ function hash(str: string) {
 }
 
 function pick<T>(arr: T[], seed: number, offset = 0): T {
-  return arr[(seed + offset) % arr.length];
+  return arr[(seed + offset) % arr.length] as T;
 }
 
 export type AnimeStats = {
@@ -110,7 +110,7 @@ export function getAnimeStats(anime: Anime): AnimeStats {
       {
         author: pick(CRITICS, seed),
         score: Math.min(10, anime.rating + 0.6),
-        text: `${anime.title} balances spectacle and character work better than almost anything ${anime.studio} has produced. The ${anime.genres[0].toLowerCase()} beats land because the quiet scenes earn them.`,
+        text: `${anime.title} balances spectacle and character work better than almost anything ${anime.studio} has produced. The ${(anime.genres[0] ?? "story").toLowerCase()} beats land because the quiet scenes earn them.`,
       },
       {
         author: pick(CRITICS, seed, 2),
@@ -143,7 +143,7 @@ export function getAnimeStats(anime: Anime): AnimeStats {
         excerpt: `The audio director breaks down how the score was recorded live to picture and why silence became the show's signature.`,
       },
       {
-        title: `${anime.title} tops the weekly ${anime.genres[0]} charts again`,
+        title: `${anime.title} tops the weekly ${anime.genres[0] ?? "weekly"} charts again`,
         category: "Charts",
         date: "Jun 18, 2026",
         excerpt: `Global streaming demand held firm this week, keeping the series inside the top ten across four regions.`,
