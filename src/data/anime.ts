@@ -1738,6 +1738,69 @@ export type NewsItem = {
 
 export const newsItems: NewsItem[] = [
   {
+    id: "aot-final-rerelease",
+    title: "One Piece: Elbaf arc gets confirmed October 5, 2026 premiere",
+    category: "Release",
+    excerpt:
+      "Toei Animation dates the Elbaf saga opener alongside a new opening theme and a remastered broadcast slot.",
+    date: "Jul 28, 2026",
+    image: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21-tXMN3Y20PIL9.jpg",
+  },
+  {
+    id: "jjk-culling-season3",
+    title: "JUJUTSU KAISEN Season 3 \u2014 Culling Game arc premieres January 2027",
+    category: "Release",
+    excerpt:
+      "MAPPA confirms a two-cour run for the Culling Game, with a teaser trailer showing Yuta and Megumi.",
+    date: "Jul 24, 2026",
+    image: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx113415-LHBAeoZDIsnF.jpg",
+  },
+  {
+    id: "demon-slayer-infinity-castle-2",
+    title: "Demon Slayer: Infinity Castle Part 2 sets a February 2027 theatrical date",
+    category: "Movies",
+    excerpt:
+      "ufotable announces the second film in the trilogy will open worldwide day-and-date with Japan.",
+    date: "Jul 19, 2026",
+    image: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101922-WBsBl0ClmgYL.jpg",
+  },
+  {
+    id: "chainsaw-man-s2",
+    title: "Chainsaw Man Season 2 release window narrowed to Fall 2026",
+    category: "Release",
+    excerpt:
+      "MAPPA shares a production update and first key visual for the long-awaited second season.",
+    date: "Jul 12, 2026",
+    image: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx127230-FlochcFsyoF4.jpg",
+  },
+  {
+    id: "frieren-s2-date",
+    title: "Frieren: Beyond Journey\u2019s End Season 2 announced for spring 2027",
+    category: "Release",
+    excerpt:
+      "Madhouse returns for the Great Mage Exam arc with the full main cast reprising their roles.",
+    date: "Jul 06, 2026",
+    image: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx154587-gHSraOSa0nBG.jpg",
+  },
+  {
+    id: "spy-family-s3",
+    title: "SPY x FAMILY Season 3 dated for October 2026 with a new ending theme",
+    category: "Release",
+    excerpt:
+      "WIT Studio and CloverWorks continue their co-production as the Forgers head for a cruise finale.",
+    date: "Jun 30, 2026",
+    image: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx140960-vN39AmOWrVB5.jpg",
+  },
+  {
+    id: "industry-streaming-2026",
+    title: "Global anime revenue tops $37B as streaming overtakes home video",
+    category: "Industry",
+    excerpt:
+      "The 2026 industry report shows overseas licensing now accounting for more than half of all income.",
+    date: "Jun 22, 2026",
+    image: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx16498-buvcRTBx4NSm.jpg",
+  },
+  {
     id: "neon-static-date",
     title: "Neon Static locks a spring premiere and drops its first trailer",
     category: "Release",
