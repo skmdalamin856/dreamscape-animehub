@@ -6,7 +6,7 @@ type Props = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   title: string;
-  trailerId?: string;
+  trailerId?: string | undefined;
 };
 
 export function TrailerDialog({ open, onOpenChange, title, trailerId }: Props) {
