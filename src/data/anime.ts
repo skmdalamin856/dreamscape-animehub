@@ -14,11 +14,13 @@ export type Anime = {
   studio: string;
   genres: string[];
   synopsis: string;
+  trailerId?: string;
 };
 
 export const animeList: Anime[] = [
   {
     id: "attack-on-titan",
+    trailerId: "LHtdKWJdif4	",
     title: "Attack on Titan",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx16498-buvcRTBx4NSm.jpg",
     year: 2013,
@@ -32,6 +34,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "demon-slayer-kimetsu-no-yaiba",
+    trailerId: "6vMuWuWlW4I",
     title: "Demon Slayer: Kimetsu no Yaiba",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101922-WBsBl0ClmgYL.jpg",
     year: 2019,
@@ -45,6 +48,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "jujutsu-kaisen",
+    trailerId: "RIyb52EMx8c",
     title: "JUJUTSU KAISEN",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx113415-LHBAeoZDIsnF.jpg",
     year: 2020,
@@ -58,6 +62,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "death-note",
+    trailerId: "NlJZ-YgAt-c",
     title: "Death Note",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx1535-kUgkcrfOrkUM.jpg",
     year: 2006,
@@ -71,6 +76,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "my-hero-academia",
+    trailerId: "AhqVltWDqFA",
     title: "My Hero Academia",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21459-nYh85uj2Fuwr.jpg",
     year: 2016,
@@ -84,6 +90,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "hunter-x-hunter-2011",
+    trailerId: "d6kBeJjTGnY",
     title: "Hunter x Hunter (2011)",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx11061-y5gsT1hoHuHw.png",
     year: 2011,
@@ -97,6 +104,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "one-punch-man",
+    trailerId: "RzmFKUDOUgw",
     title: "One-Punch Man",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21087-B5DHjqZ3kW4b.jpg",
     year: 2015,
@@ -123,6 +131,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "tokyo-ghoul",
+    trailerId: "XfQUjYsVBrE",
     title: "Tokyo Ghoul",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b20605-k665mVkSug8D.jpg",
     year: 2014,
@@ -136,6 +145,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "attack-on-titan-season-2",
+    trailerId: "zLaVP8IhIuc",
     title: "Attack on Titan Season 2",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20958-HuFJyr54Mmir.jpg",
     year: 2017,
@@ -149,6 +159,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "fullmetal-alchemist-brotherhood",
+    trailerId: "1ac3_YdSSy0",
     title: "Fullmetal Alchemist: Brotherhood",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx5114-nSWCgQlmOMtj.jpg",
     year: 2009,
@@ -162,6 +173,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "naruto",
+    trailerId: "-G9BqkgZXRA",
     title: "Naruto",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20-dE6UHbFFg1A5.jpg",
     year: 2002,
@@ -175,6 +187,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "sword-art-online",
+    trailerId: "C8Jl_-b7ju0",
     title: "Sword Art Online",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx11757-SxYDUzdr9rh2.jpg",
     year: 2012,
@@ -188,6 +201,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "a-silent-voice",
+    trailerId: "Sy4bPCuzfiQ",
     title: "A Silent Voice",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20954-sYRfE5jQRtSB.jpg",
     year: 2016,
@@ -214,6 +228,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "attack-on-titan-season-3",
+    trailerId: "EHzBhrncmac",
     title: "Attack on Titan Season 3",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx99147-AiPDD8cwlCfi.jpg",
     year: 2018,
@@ -227,6 +242,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "my-hero-academia-season-2",
+    trailerId: "tEPneR3KFK8",
     title: "My Hero Academia Season 2",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21856-gutauxhWAwn6.png",
     year: 2017,
@@ -240,6 +256,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "attack-on-titan-final-season",
+    trailerId: "MUCN-JwUvbY",
     title: "Attack on Titan Final Season",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx110277-sKUNXAsWMNFw.jpg",
     year: 2021,
@@ -253,6 +270,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "the-promised-neverland",
+    trailerId: "ApLudqucq-s",
     title: "The Promised Neverland",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101759-8UR7r9MNVpz2.jpg",
     year: 2019,
@@ -279,6 +297,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "chainsaw-man",
+    trailerId: "v4yLeNt-kCU",
     title: "Chainsaw Man",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx127230-DdP4vAdssLoz.png",
     year: 2022,
@@ -292,6 +311,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "mob-psycho-100",
+    trailerId: "mV39saBlBLI",
     title: "Mob Psycho 100",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21507-6YUSbh2m0N1p.jpg",
     year: 2016,
@@ -305,6 +325,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "re-zero-starting-life-in-another-world",
+    trailerId: "vFfXjuVA1Jk",
     title: "Re:ZERO -Starting Life in Another World-",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21355-wRVUrGxpvIQQ.jpg",
     year: 2016,
@@ -318,6 +339,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "your-lie-in-april",
+    trailerId: "3aL0gDZtFbE",
     title: "Your lie in April",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20665-TLgkL8T8IRFd.png",
     year: 2014,
@@ -331,6 +353,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "attack-on-titan-season-3-part-2",
+    trailerId: "fJm2nD3cv_4",
     title: "Attack on Titan Season 3 Part 2",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx104578-k61nx3LPjvgd.jpg",
     year: 2019,
@@ -357,6 +380,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "erased",
+    trailerId: "TZzMOC-4k6M",
     title: "ERASED",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21234-XmqW39aQ9o7O.jpg",
     year: 2016,
@@ -370,6 +394,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "my-hero-academia-season-3",
+    trailerId: "JezE6iZUWxo",
     title: "My Hero Academia Season 3",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx100166-jUCZYbzn2XLw.jpg",
     year: 2018,
@@ -383,6 +408,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "steins-gate",
+    trailerId: "27OZc-ku6is",
     title: "Steins;Gate",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx9253-tIUXF2gfU8Sg.jpg",
     year: 2011,
@@ -396,6 +422,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "haikyu",
+    trailerId: "9kLRkH9zC5k",
     title: "HAIKYU!!",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20464-ooZUyBe4ptp9.png",
     year: 2014,
@@ -409,6 +436,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "black-clover",
+    trailerId: "vUjAxk1qYzQ",
     title: "Black Clover",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx97940-fyh8o7gNbha0.png",
     year: 2017,
@@ -422,6 +450,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "rascal-does-not-dream-of-bunny-girl-senpai",
+    trailerId: "o0TZj_d3Yfg",
     title: "Rascal Does Not Dream of Bunny Girl Senpai",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101291-wfEdgPqtfU0l.jpg",
     year: 2018,
@@ -435,6 +464,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "spy-x-family",
+    trailerId: "_VRxEEBa1XU",
     title: "SPY x FAMILY",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx140960-Kb6R5nYQfjmP.jpg",
     year: 2022,
@@ -448,6 +478,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "kaguya-sama-love-is-war",
+    trailerId: "_NkxM_uLUpw",
     title: "Kaguya-sama: Love is War",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101921-ufrjLzhSz7L1.jpg",
     year: 2019,
@@ -461,6 +492,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "dr-stone",
+    trailerId: "pon9R5n5dMk",
     title: "Dr. STONE",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx105333-GybuoSoOZfpH.jpg",
     year: 2019,
@@ -474,6 +506,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "violet-evergarden",
+    trailerId: "_grmduuECm4",
     title: "Violet Evergarden",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21827-ubzq619ZA2E9.png",
     year: 2018,
@@ -487,6 +520,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "vinland-saga",
+    trailerId: "5xqEp7R9SYM",
     title: "Vinland Saga",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101348-2fhDFPCuMNiz.jpg",
     year: 2019,
@@ -500,6 +534,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "no-game-no-life",
+    trailerId: "TqMCYf1FibU",
     title: "No Game, No Life",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b19815-sEOQ9yQaPKlk.jpg",
     year: 2014,
@@ -513,6 +548,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "toradora",
+    trailerId: "ya570uUgQNc",
     title: "Toradora!",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx4224-PXVMBLNwy2aF.jpg",
     year: 2008,
@@ -526,6 +562,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "noragami",
+    trailerId: "IQnnwUXd_0U",
     title: "Noragami",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20447-EoQXeygHaVCK.jpg",
     year: 2014,
@@ -539,6 +576,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "akame-ga-kill",
+    trailerId: "nsqpjtceIZo",
     title: "Akame ga Kill!",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20613-HXHpec4bemk5.jpg",
     year: 2014,
@@ -552,6 +590,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "horimiya",
+    trailerId: "tryurXgGqkI",
     title: "Horimiya",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx124080-3i22mRVPBS0T.jpg",
     year: 2021,
@@ -565,6 +604,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "my-hero-academia-season-4",
+    trailerId: "5VQwDC5jqzQ",
     title: "My Hero Academia Season 4",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx104276-SnEowMvesWIE.png",
     year: 2019,
@@ -578,6 +618,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "the-seven-deadly-sins",
+    trailerId: "wxcvbL6o55M",
     title: "The Seven Deadly Sins",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20789-Ma5ouSYPkru9.jpg",
     year: 2014,
@@ -591,6 +632,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "konosuba-god-s-blessing-on-this-wonderful-world",
+    trailerId: "NU87y-38glA",
     title: "KONOSUBA -God's blessing on this wonderful world!",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21202-mPOr80AEjUcZ.png",
     year: 2016,
@@ -604,6 +646,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "bleach",
+    trailerId: "0c4IoCA5fY0",
     title: "Bleach",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx269-d2GmRkJbMopq.png",
     year: 2004,
@@ -617,6 +660,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "demon-slayer-kimetsu-no-yaiba-the-movie-mugen-train",
+    trailerId: "23riEOmDOgM",
     title: "Demon Slayer -Kimetsu no Yaiba- The Movie: Mugen Train",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx112151-1qlQwPB1RrJe.png",
     year: 2020,
@@ -630,6 +674,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "parasyte-the-maxim",
+    trailerId: "2ilVWE9uw88",
     title: "Parasyte -the maxim-",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20623-dUARfggnNDOe.jpg",
     year: 2014,
@@ -643,6 +688,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "darling-in-the-franxx",
+    trailerId: "KNIS0mVawhc",
     title: "DARLING in the FRANXX",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx99423-8MBxtwCeHf8B.png",
     year: 2018,
@@ -656,6 +702,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "code-geass-lelouch-of-the-rebellion",
+    trailerId: "Ab9ztHX-DVg",
     title: "Code Geass: Lelouch of the Rebellion",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx1575-hsmWM2ydNm1m.jpg",
     year: 2006,
@@ -669,6 +716,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "neon-genesis-evangelion",
+    trailerId: "kOH2_8MkgZY",
     title: "Neon Genesis Evangelion",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx30-AI1zr74Dh4ye.jpg",
     year: 1995,
@@ -682,6 +730,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "jujutsu-kaisen-season-2",
+    trailerId: "O6qVieflwqs",
     title: "JUJUTSU KAISEN Season 2",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx145064-hSNRJM03pvv1.jpg",
     year: 2023,
@@ -695,6 +744,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "fire-force",
+    trailerId: "Dpae4acLLeA",
     title: "Fire Force",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx105310-2PKUvoaA6fTn.jpg",
     year: 2019,
@@ -708,6 +758,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "demon-slayer-kimetsu-no-yaiba-entertainment-district-arc",
+    trailerId: "XoJCOAU_72U",
     title: "Demon Slayer: Kimetsu no Yaiba Entertainment District Arc",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx142329-kET1PIXJv2eW.jpg",
     year: 2022,
@@ -721,6 +772,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "spirited-away",
+    trailerId: "ByXuk9QqQkk",
     title: "Spirited Away",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx199-sWefXJvXkDOb.jpg",
     year: 2001,
@@ -747,6 +799,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "frieren-beyond-journey-s-end",
+    trailerId: "tR8YH0G67Rk",
     title: "Frieren: Beyond Journey\u2019s End",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx154587-qQTzQnEJJ3oB.jpg",
     year: 2023,
@@ -760,6 +813,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "one-punch-man-season-2",
+    trailerId: "NezvLw2gRAY",
     title: "One-Punch Man Season 2",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx97668-nC8gQrXVxt7k.png",
     year: 2019,
@@ -773,6 +827,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "death-parade",
+    trailerId: "n9lr8jqI-24",
     title: "Death Parade",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx20931-bktYqOcxPERi.jpg",
     year: 2015,
@@ -786,6 +841,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "cowboy-bebop",
+    trailerId: "OhNwckCLzis",
     title: "Cowboy Bebop",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx1-GCsPm7waJ4kS.png",
     year: 1998,
@@ -799,6 +855,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "blue-exorcist",
+    trailerId: "0HHNeeXrysA",
     title: "Blue Exorcist",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx9919-nXS7JOZrWHfS.jpg",
     year: 2011,
@@ -812,6 +869,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "the-rising-of-the-shield-hero",
+    trailerId: "VKYmpq-V3Rs",
     title: "The Rising of the Shield Hero",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx99263-LcazQwdlWzMy.jpg",
     year: 2019,
@@ -825,6 +883,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "that-time-i-got-reincarnated-as-a-slime",
+    trailerId: "QsS7AzXCwKA",
     title: "That Time I Got Reincarnated as a Slime",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101280-tDxCVJm714nt.jpg",
     year: 2018,
@@ -838,6 +897,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "kakegurui",
+    trailerId: "v2xJDuM9ZDM",
     title: "Kakegurui",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b98314-TSJykxVwCCQN.jpg",
     year: 2017,
@@ -851,6 +911,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "mushoku-tensei-jobless-reincarnation",
+    trailerId: "JoS7Z8MCD6E",
     title: "Mushoku Tensei: Jobless Reincarnation",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx108465-1ANspF1EWyFx.jpg",
     year: 2021,
@@ -864,6 +925,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "sword-art-online-ii",
+    trailerId: "K0Ghr_rbJmQ",
     title: "Sword Art Online II",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx20594-FhRgZ1H9Istt.jpg",
     year: 2014,
@@ -877,6 +939,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "mob-psycho-100-ii",
+    trailerId: "Pr43Sayk37s",
     title: "Mob Psycho 100 II",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101338-rokVscjRYzdP.jpg",
     year: 2019,
@@ -890,6 +953,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "classroom-of-the-elite",
+    trailerId: "iYsx6w5PNno",
     title: "Classroom of the Elite",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx98659-WNyPLIZDpGGY.jpg",
     year: 2017,
@@ -903,6 +967,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "tokyo-revengers",
+    trailerId: "nYQUVwwD-H4",
     title: "Tokyo Revengers",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx120120-cWDmnmeEntSe.jpg",
     year: 2021,
@@ -929,6 +994,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "solo-leveling",
+    trailerId: "HkIKAnwLZCw",
     title: "Solo Leveling",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx151807-it355ZgzquUd.png",
     year: 2024,
@@ -942,6 +1008,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "attack-on-titan-final-season-part-2",
+    trailerId: "EIVVnLlhzr0",
     title: "Attack on Titan Final Season Part 2",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx131681-5ooUqvqNtee1.jpg",
     year: 2022,
@@ -955,6 +1022,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "kaguya-sama-love-is-war",
+    trailerId: "_NkxM_uLUpw",
     title: "Kaguya-sama: Love is War?",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx112641-zoGC8d6FaPXU.jpg",
     year: 2020,
@@ -968,6 +1036,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "jujutsu-kaisen-0",
+    trailerId: "2docezZl574",
     title: "JUJUTSU KAISEN 0",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx131573-rpl82vDEDRm6.jpg",
     year: 2021,
@@ -981,6 +1050,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "charlotte",
+    trailerId: "hfmRxXVvFYA",
     title: "Charlotte",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20997-axVYrsIfjtYJ.jpg",
     year: 2015,
@@ -994,6 +1064,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "the-future-diary",
+    trailerId: "KfznTm8mJA4",
     title: "The Future Diary",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx10620-dUZeNej0W4QN.png",
     year: 2011,
@@ -1007,6 +1078,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "my-dress-up-darling",
+    trailerId: "qJ8GyiSJ1KU",
     title: "My Dress-Up Darling",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx132405-qP7FQYGmNI3d.jpg",
     year: 2022,
@@ -1020,6 +1092,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "bungo-stray-dogs",
+    trailerId: "GGsohezPRXU",
     title: "Bungo Stray Dogs",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21311-hAXyT8Yoh6G9.jpg",
     year: 2016,
@@ -1033,6 +1106,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "kill-la-kill",
+    trailerId: "-ClQ7zkHtXY",
     title: "Kill la Kill",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b18679-lbkq7iYESoFW.png",
     year: 2013,
@@ -1046,6 +1120,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "my-hero-academia-season-5",
+    trailerId: "5AkQ0GxQTQM",
     title: "My Hero Academia Season 5",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx117193-E75BlZmDh1aB.jpg",
     year: 2021,
@@ -1059,6 +1134,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "tokyo-ghoul-a",
+    trailerId: "M2DObpz2174",
     title: "Tokyo Ghoul \u221aA",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20850-glDf9EMKeCwe.jpg",
     year: 2015,
@@ -1072,6 +1148,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "made-in-abyss",
+    trailerId: "AQbaZeby2zA",
     title: "Made in Abyss",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx97986-TQ7dCgbS3y5s.jpg",
     year: 2017,
@@ -1085,6 +1162,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "food-wars",
+    trailerId: "Ei7r95k5d_Q",
     title: "Food Wars!",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20923-pNT38pjW3RFH.jpg",
     year: 2015,
@@ -1098,6 +1176,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "overlord",
+    trailerId: "RuNAPPcjDr4",
     title: "Overlord",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20832-vUNm5zrYWifc.jpg",
     year: 2015,
@@ -1111,6 +1190,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "haikyu-2nd-season",
+    trailerId: "qK_ASmBoiz0",
     title: "HAIKYU!! 2nd Season",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20992-aHgNbcalVEqk.png",
     year: 2015,
@@ -1137,6 +1217,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "is-it-wrong-to-try-to-pick-up-girls-in-a-dungeon",
+    trailerId: "sbcwRt0y4kY",
     title: "Is It Wrong to Try to Pick Up Girls in a Dungeon?",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20920-MTREwZOG4BAD.jpg",
     year: 2015,
@@ -1150,6 +1231,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "anohana-the-flower-we-saw-that-day",
+    trailerId: "oDWkt8wcYh8",
     title: "Anohana: The Flower We Saw That Day",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx9989-hImMg6kCMm6I.jpg",
     year: 2011,
@@ -1163,6 +1245,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "soul-eater",
+    trailerId: "DTTCUzmHKvI",
     title: "Soul Eater",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx3588-fSMggQoFSbUI.png",
     year: 2008,
@@ -1176,6 +1259,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "another",
+    trailerId: "12tJBLJ9uQA",
     title: "Another",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx11111-gvvE5bBYsyFo.png",
     year: 2012,
@@ -1189,6 +1273,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "my-teen-romantic-comedy-snafu",
+    trailerId: "u-bpwWPNEpE",
     title: "My Teen Romantic Comedy SNAFU",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx14813-3mNvcKNEQcDs.jpg",
     year: 2013,
@@ -1202,6 +1287,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "cyberpunk-edgerunners",
+    trailerId: "ax5YUmkWf_Y",
     title: "Cyberpunk: Edgerunners",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx120377-ayZPoxiWt4Li.jpg",
     year: 2022,
@@ -1215,6 +1301,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "fairy-tail",
+    trailerId: "mAAKPx-ndAg",
     title: "Fairy Tail",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b6702-KI4qgSMyI8Pm.png",
     year: 2009,
@@ -1228,6 +1315,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "dan-da-dan",
+    trailerId: "rJo1MnsuxyY",
     title: "DAN DA DAN",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx171018-60q1B6GK2Ghb.jpg",
     year: 2024,
@@ -1241,6 +1329,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "gurren-lagann",
+    trailerId: "oXkkMhCuCMg",
     title: "Gurren Lagann",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx2001-XwRnjzGeFWRQ.png",
     year: 2007,
@@ -1254,6 +1343,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "re-zero-starting-life-in-another-world-season-2",
+    trailerId: "P_YtFPg9tNE",
     title: "Re:ZERO -Starting Life in Another World- Season 2",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx108632-lQWnmw7XaNOK.jpg",
     year: 2020,
@@ -1267,6 +1357,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "konosuba-god-s-blessing-on-this-wonderful-world-2",
+    trailerId: "9jVxMt845AY",
     title: "KONOSUBA -God's blessing on this wonderful world! 2",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21699-Fkbnkl9ZC6fW.png",
     year: 2017,
@@ -1280,6 +1371,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "dororo",
+    trailerId: "CPG64L4bSkI",
     title: "Dororo",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101347-TGaDwEYqLfm1.jpg",
     year: 2019,
@@ -1293,6 +1385,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "i-want-to-eat-your-pancreas",
+    trailerId: "MmoBvmJA9XI",
     title: "I Want to Eat Your Pancreas",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx99750-pNyly9d3MEgV.jpg",
     year: 2018,
@@ -1306,6 +1399,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "demon-slayer-kimetsu-no-yaiba-swordsmith-village-arc",
+    trailerId: "a9tq0aS5Zu8",
     title: "Demon Slayer: Kimetsu no Yaiba Swordsmith Village Arc",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx145139-rRimpHGWLhym.png",
     year: 2023,
@@ -1319,6 +1413,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "assassination-classroom-second-season",
+    trailerId: "CQZR3XNqDwo",
     title: "Assassination Classroom Second Season",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21170-kbcfTTZGSaFt.jpg",
     year: 2016,
@@ -1332,6 +1427,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "haikyu-3rd-season",
+    trailerId: "kJfU5boNUIE",
     title: "HAIKYU!! 3rd Season",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21698-RL71mr1YU5Io.png",
     year: 2016,
@@ -1345,6 +1441,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "howl-s-moving-castle",
+    trailerId: "iwROgK94zcM",
     title: "Howl\u2018s Moving Castle",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx431-o8Lj3XkjHm2k.jpg",
     year: 2004,
@@ -1358,6 +1455,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "code-geass-lelouch-of-the-rebellion-r2",
+    trailerId: "Ab9ztHX-DVg",
     title: "Code Geass: Lelouch of the Rebellion R2",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx2904-Fet9Q33suC7G.jpg",
     year: 2008,
@@ -1371,6 +1469,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "demon-slayer-kimetsu-no-yaiba-mugen-train-arc",
+    trailerId: "t6MXHczeEqc",
     title: "Demon Slayer: Kimetsu no Yaiba Mugen Train Arc",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx129874-g6ZKXB94Hui1.jpg",
     year: 2021,
@@ -1384,6 +1483,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "hell-s-paradise",
+    trailerId: "t1Sqcxti0Ls",
     title: "Hell\u2019s Paradise",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx128893-Gc2t8b8M0mVu.jpg",
     year: 2023,
@@ -1410,6 +1510,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "psycho-pass",
+    trailerId: "b_A_wsT5WQE",
     title: "PSYCHO-PASS",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx13601-i42VFuHpqEOJ.jpg",
     year: 2012,
@@ -1423,6 +1524,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "weathering-with-you",
+    trailerId: "Q6iK6DjV_iE",
     title: "Weathering With You",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx106286-5COcpd0J9VbL.png",
     year: 2019,
@@ -1436,6 +1538,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "devilman-crybaby",
+    trailerId: "g4LjvxtFieE",
     title: "Devilman Crybaby",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx98460-bLtH2c3jd6sV.png",
     year: 2018,
@@ -1449,6 +1552,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "hyouka",
+    trailerId: "9nfs-qYVv0o",
     title: "Hyouka",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx12189-zj5AWUYO53Fv.jpg",
     year: 2012,
@@ -1462,6 +1566,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "love-chunibyo-other-delusions",
+    trailerId: "ud0fDdXHnYc",
     title: "Love, Chunibyo & Other Delusions",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx14741-CGXEIeUe2roA.jpg",
     year: 2012,
@@ -1475,6 +1580,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "fate-zero",
+    trailerId: "n-7PFiut1HI",
     title: "Fate/Zero",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx10087-M4Hd9qrHGrXk.png",
     year: 2011,
@@ -1501,6 +1607,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "bakemonogatari",
+    trailerId: "X63_YYZjKxA",
     title: "Bakemonogatari",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx5081-9GocceQ5Z865.jpg",
     year: 2009,
@@ -1514,6 +1621,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "monster",
+    trailerId: "nUrITFpI85A",
     title: "Monster",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx19-gtMC64182sm4.jpg",
     year: 2004,
@@ -1527,6 +1635,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "tower-of-god",
+    trailerId: "RNyClma6awo",
     title: "Tower of God",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx115230-QHOdSN7yt8ab.jpg",
     year: 2020,
@@ -1540,6 +1649,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "dr-stone-stone-wars",
+    trailerId: "QqgqrrFbw3g",
     title: "Dr. STONE: STONE WARS",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx113936-D4eYd4XwslVI.jpg",
     year: 2021,
@@ -1553,6 +1663,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "miss-kobayashi-s-dragon-maid",
+    trailerId: "okBHQWnYImg",
     title: "Miss Kobayashi's Dragon Maid",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21776-bwPaYKhnKfUs.png",
     year: 2017,
@@ -1566,6 +1677,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "spy-x-family-cour-2",
+    trailerId: "Dv3ZhzxtbQY",
     title: "SPY x FAMILY Cour 2",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx142838-26JrqcFU1ljB.jpg",
     year: 2022,

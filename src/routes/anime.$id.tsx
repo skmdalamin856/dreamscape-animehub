@@ -1,9 +1,11 @@
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
+import { useState } from "react";
 import { ArrowLeft, Bookmark, Play, Star, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { animeList } from "@/data/anime";
 import { getAnimeStats } from "@/data/animeStats";
 import { AnimeCard } from "@/components/site/AnimeCard";
+import { TrailerDialog } from "@/components/site/TrailerDialog";
 
 export const Route = createFileRoute("/anime/$id")({
   loader: ({ params }) => {
@@ -72,6 +74,7 @@ function Row({ label, value }: { label: string; value: string }) {
 function AnimeDetail() {
   const { anime } = Route.useLoaderData();
   const stats = getAnimeStats(anime);
+  const [trailerOpen, setTrailerOpen] = useState(false);
 
   const similar = animeList
     .filter((a) => a.id !== anime.id && a.genres.some((g) => anime.genres.includes(g)))
@@ -133,7 +136,10 @@ function AnimeDetail() {
               <p className="mt-6 max-w-3xl text-muted-foreground">{anime.synopsis}</p>
 
               <div className="mt-7 flex flex-wrap gap-3">
-                <Button className="bg-aurora rounded-full text-primary-foreground">
+                <Button
+                  className="bg-aurora rounded-full text-primary-foreground"
+                  onClick={() => setTrailerOpen(true)}
+                >
                   <Play className="size-4 fill-current" /> Watch trailer
                 </Button>
                 <Button variant="secondary" className="rounded-full">
@@ -144,6 +150,13 @@ function AnimeDetail() {
           </div>
         </div>
       </section>
+
+      <TrailerDialog
+        open={trailerOpen}
+        onOpenChange={setTrailerOpen}
+        title={anime.title}
+        trailerId={anime.trailerId}
+      />
 
       <div className="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
         <section>
