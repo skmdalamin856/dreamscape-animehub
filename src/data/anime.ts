@@ -20,7 +20,7 @@ export type Anime = {
 export const animeList: Anime[] = [
   {
     id: "attack-on-titan",
-    trailerId: "LHtdKWJdif4	",
+    trailerId: "LHtdKWJdif4",
     title: "Attack on Titan",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx16498-buvcRTBx4NSm.jpg",
     year: 2013,
@@ -118,6 +118,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "one-piece",
+    trailerId: "zVXKN5pxbcI",
     title: "ONE PIECE",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21-ELSYx3yMPcKM.jpg",
     year: 1999,
@@ -215,6 +216,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "your-name",
+    trailerId: "k4xGqY5IDBE",
     title: "Your Name.",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21519-SUo3ZQuCbYhJ.png",
     year: 2016,
@@ -284,6 +286,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "assassination-classroom",
+    trailerId: "vAuTJFzjNLs",
     title: "Assassination Classroom",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20755-dWrhs569YGUO.jpg",
     year: 2015,
@@ -367,6 +370,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "naruto-shippuden",
+    trailerId: "OkI3ZCEbx_E",
     title: "Naruto: Shippuden",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx1735-kGfVm0YqCPcu.png",
     year: 2007,
@@ -786,6 +790,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "jojo-s-bizarre-adventure-tv",
+    trailerId: "NLZP_z2PxCw",
     title: "JoJo's Bizarre Adventure (TV)",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx14719-VT5dRzTBSZ0w.jpg",
     year: 2012,
@@ -981,6 +986,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "angel-beats",
+    trailerId: "hnHfmA1oyxU",
     title: "Angel Beats!",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx6547-SYexAn5aFyss.png",
     year: 2010,
@@ -1204,6 +1210,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "the-devil-is-a-part-timer",
+    trailerId: "fnkN3juH9Kc",
     title: "The Devil is a Part-Timer!",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx15809-ECv3HyOYJKrk.jpg",
     year: 2013,
@@ -1497,6 +1504,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "the-disastrous-life-of-saiki-k",
+    trailerId: "sbw7QB6nrTc",
     title: "The Disastrous Life of Saiki K.",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21804-As6tDLAvEvNY.jpg",
     year: 2016,
@@ -1594,6 +1602,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "jojo-s-bizarre-adventure-stardust-crusaders",
+    trailerId: "kaSio11XVhM",
     title: "JoJo's Bizarre Adventure: Stardust Crusaders",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20474-xuqem5GBlBtb.jpg",
     year: 2014,
@@ -1691,6 +1700,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "seraph-of-the-end-vampire-reign",
+    trailerId: "9AMtVwWS0fM",
     title: "Seraph of the End: Vampire Reign",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20829-pgsXVjrfyI5V.png",
     year: 2015,
@@ -1704,6 +1714,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "wotakoi-love-is-hard-for-otaku",
+    trailerId: "FnM1TDuG9f4",
     title: "Wotakoi: Love is Hard for Otaku",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx99578-oO5KChtfhzln.png",
     year: 2018,
@@ -1717,6 +1728,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "oshi-no-ko",
+    trailerId: "gKWEUJ4r5do",
     title: "OSHI NO KO",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx150672-WqmmwZ4nMzAy.png",
     year: 2023,
@@ -1730,6 +1742,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "puella-magi-madoka-magica",
+    trailerId: "6CTHwEZK2JA",
     title: "Puella Magi Madoka Magica",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx9756-QnUGwlwwnsuN.jpg",
     year: 2011,
@@ -1743,6 +1756,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "the-promised-neverland-season-2",
+    trailerId: "DXNXOsZqc28",
     title: "The Promised Neverland Season 2",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx108725-ZKivuyr4Jtc9.jpg",
     year: 2021,
@@ -1756,6 +1770,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "blue-lock",
+    trailerId: "5YBL7fx94RU",
     title: "BLUE LOCK",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx137822-U8naszP96vzC.png",
     year: 2022,
@@ -1769,6 +1784,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "mushoku-tensei-jobless-reincarnation-cour-2",
+    trailerId: "vPBU0xBjFFY",
     title: "Mushoku Tensei: Jobless Reincarnation Cour 2",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx127720-ADJgIrUVMdU9.jpg",
     year: 2021,
@@ -1782,6 +1798,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "86-eighty-six",
+    trailerId: "VSdS29SDvn4",
     title: "86 EIGHTY-SIX",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx116589-KawXHB6sApFt.jpg",
     year: 2021,
@@ -1795,6 +1812,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "the-quintessential-quintuplets",
+    trailerId: "pCwfEB6PbFk",
     title: "The Quintessential Quintuplets",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx103572-cchriAdH95cQ.png",
     year: 2019,
@@ -1808,6 +1826,7 @@ export const animeList: Anime[] = [
   },
   {
     id: "komi-can-t-communicate",
+    trailerId: "QpyQ_0i2NU8",
     title: "Komi Can\u2019t Communicate",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx133965-9TZBS4m4yvED.png",
     year: 2021,
