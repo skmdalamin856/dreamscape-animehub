@@ -1869,6 +1869,258 @@ export type NewsItem = {
 
 export const newsItems: NewsItem[] = [
   {
+    id: "n-food-wars-0",
+    title: "Food Wars! confirms new season premiere for Summer 2027",
+    category: "Release",
+    excerpt:
+      "The production committee locks a broadcast window and unveils a fresh key visual for Food Wars!.",
+    date: "Aug 01, 2026",
+    image: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20923-pNT38pjW3RFH.jpg",
+  },
+  {
+    id: "n-toradora-1",
+    title: "Toradora! tops the global streaming charts this week",
+    category: "Industry",
+    excerpt:
+      "Weekly viewership data puts Toradora! back in the top three across every major region.",
+    date: "Aug 02, 2026",
+    image: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx4224-PXVMBLNwy2aF.jpg",
+  },
+  {
+    id: "n-haikyu-3rd-season-2",
+    title: "HAIKYU!! 3rd Season compilation film gets a theatrical run this winter",
+    category: "Movies",
+    excerpt:
+      "A recap movie with newly animated footage will screen worldwide alongside the Japanese release.",
+    date: "Aug 03, 2026",
+    image: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21698-RL71mr1YU5Io.png",
+  },
+  {
+    id: "n-overlord-3",
+    title: "Overlord source manga enters its final arc",
+    category: "Manga",
+    excerpt:
+      "The author announces the story is heading into its climax as volume sales surge.",
+    date: "Aug 04, 2026",
+    image: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20832-vUNm5zrYWifc.jpg",
+  },
+  {
+    id: "n-one-punch-man-4",
+    title: "One-Punch Man director breaks down the studio's toughest cut",
+    category: "Interview",
+    excerpt:
+      "A candid look at the storyboards, retakes and compositing behind the season's standout episode.",
+    date: "Aug 05, 2026",
+    image: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21087-B5DHjqZ3kW4b.jpg",
+  },
+  {
+    id: "n-attack-on-titan-season-2-5",
+    title: "Attack on Titan Season 2 announces a console action game for 2027",
+    category: "Games",
+    excerpt:
+      "A new title adapts the series' biggest battles with a full voice cast returning.",
+    date: "Aug 06, 2026",
+    image: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20958-HuFJyr54Mmir.jpg",
+  },
+  {
+    id: "n-hell-s-paradise-6",
+    title: "Hell\\u2019s Paradise reveals its opening theme artist and episode count",
+    category: "Release",
+    excerpt:
+      "Fans get a first listen to the OP alongside confirmation of a two-cour run.",
+    date: "Jul 30, 2026",
+    image: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx128893-Gc2t8b8M0mVu.jpg",
+  },
+  {
+    id: "n-tokyo-revengers-7",
+    title: "Tokyo Revengers confirms new season premiere for January 2027",
+    category: "Release",
+    excerpt:
+      "The production committee locks a broadcast window and unveils a fresh key visual for Tokyo Revengers.",
+    date: "Jul 29, 2026",
+    image: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx120120-cWDmnmeEntSe.jpg",
+  },
+  {
+    id: "n-sword-art-online-8",
+    title: "Sword Art Online tops the global streaming charts this week",
+    category: "Industry",
+    excerpt:
+      "Weekly viewership data puts Sword Art Online back in the top three across every major region.",
+    date: "Jul 27, 2026",
+    image: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx11757-SxYDUzdr9rh2.jpg",
+  },
+  {
+    id: "n-demon-slayer-kimetsu-no-yaiba-the-movie-mugen-train-9",
+    title: "Demon Slayer -Kimetsu no Yaiba- The Movie: Mugen Train compilation film gets a theatrical run this winter",
+    category: "Movies",
+    excerpt:
+      "A recap movie with newly animated footage will screen worldwide alongside the Japanese release.",
+    date: "Jul 25, 2026",
+    image: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx112151-1qlQwPB1RrJe.png",
+  },
+  {
+    id: "n-charlotte-10",
+    title: "Charlotte source manga enters its final arc",
+    category: "Manga",
+    excerpt:
+      "The author announces the story is heading into its climax as volume sales surge.",
+    date: "Jul 22, 2026",
+    image: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20997-axVYrsIfjtYJ.jpg",
+  },
+  {
+    id: "n-one-piece-11",
+    title: "ONE PIECE director breaks down the studio's toughest cut",
+    category: "Interview",
+    excerpt:
+      "A candid look at the storyboards, retakes and compositing behind the season's standout episode.",
+    date: "Jul 20, 2026",
+    image: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21-ELSYx3yMPcKM.jpg",
+  },
+  {
+    id: "n-tower-of-god-12",
+    title: "Tower of God announces a console action game for 2027",
+    category: "Games",
+    excerpt:
+      "A new title adapts the series' biggest battles with a full voice cast returning.",
+    date: "Jul 18, 2026",
+    image: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx115230-QHOdSN7yt8ab.jpg",
+  },
+  {
+    id: "n-mushoku-tensei-jobless-reincarnation-13",
+    title: "Mushoku Tensei: Jobless Reincarnation reveals its opening theme artist and episode count",
+    category: "Release",
+    excerpt:
+      "Fans get a first listen to the OP alongside confirmation of a two-cour run.",
+    date: "Jul 16, 2026",
+    image: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx108465-1ANspF1EWyFx.jpg",
+  },
+  {
+    id: "n-my-hero-academia-season-3-14",
+    title: "My Hero Academia Season 3 confirms new season premiere for April 2027",
+    category: "Release",
+    excerpt:
+      "The production committee locks a broadcast window and unveils a fresh key visual for My Hero Academia Season 3.",
+    date: "Jul 14, 2026",
+    image: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx100166-jUCZYbzn2XLw.jpg",
+  },
+  {
+    id: "n-my-hero-academia-15",
+    title: "My Hero Academia tops the global streaming charts this week",
+    category: "Industry",
+    excerpt:
+      "Weekly viewership data puts My Hero Academia back in the top three across every major region.",
+    date: "Jul 11, 2026",
+    image: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21459-nYh85uj2Fuwr.jpg",
+  },
+  {
+    id: "n-naruto-16",
+    title: "Naruto compilation film gets a theatrical run this winter",
+    category: "Movies",
+    excerpt:
+      "A recap movie with newly animated footage will screen worldwide alongside the Japanese release.",
+    date: "Jul 09, 2026",
+    image: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20-dE6UHbFFg1A5.jpg",
+  },
+  {
+    id: "n-jojo-s-bizarre-adventure-tv-17",
+    title: "JoJo's Bizarre Adventure (TV) source manga enters its final arc",
+    category: "Manga",
+    excerpt:
+      "The author announces the story is heading into its climax as volume sales surge.",
+    date: "Jul 07, 2026",
+    image: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx14719-VT5dRzTBSZ0w.jpg",
+  },
+  {
+    id: "n-demon-slayer-kimetsu-no-yaiba-entertainment-district-arc-18",
+    title: "Demon Slayer: Kimetsu no Yaiba Entertainment District Arc director breaks down the studio's toughest cut",
+    category: "Interview",
+    excerpt:
+      "A candid look at the storyboards, retakes and compositing behind the season's standout episode.",
+    date: "Jul 05, 2026",
+    image: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx142329-kET1PIXJv2eW.jpg",
+  },
+  {
+    id: "n-tokyo-ghoul-19",
+    title: "Tokyo Ghoul announces a console action game for 2027",
+    category: "Games",
+    excerpt:
+      "A new title adapts the series' biggest battles with a full voice cast returning.",
+    date: "Jul 03, 2026",
+    image: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b20605-k665mVkSug8D.jpg",
+  },
+  {
+    id: "n-black-clover-20",
+    title: "Black Clover reveals its opening theme artist and episode count",
+    category: "Release",
+    excerpt:
+      "Fans get a first listen to the OP alongside confirmation of a two-cour run.",
+    date: "Jul 01, 2026",
+    image: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx97940-fyh8o7gNbha0.png",
+  },
+  {
+    id: "n-jojo-s-bizarre-adventure-stardust-crusaders-21",
+    title: "JoJo's Bizarre Adventure: Stardust Crusaders confirms new season premiere for April 2027",
+    category: "Release",
+    excerpt:
+      "The production committee locks a broadcast window and unveils a fresh key visual for JoJo's Bizarre Adventure: Stardust Crusaders.",
+    date: "Jun 28, 2026",
+    image: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20474-xuqem5GBlBtb.jpg",
+  },
+  {
+    id: "n-solo-leveling-22",
+    title: "Solo Leveling tops the global streaming charts this week",
+    category: "Industry",
+    excerpt:
+      "Weekly viewership data puts Solo Leveling back in the top three across every major region.",
+    date: "Jun 26, 2026",
+    image: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx151807-it355ZgzquUd.png",
+  },
+  {
+    id: "n-spirited-away-23",
+    title: "Spirited Away compilation film gets a theatrical run this winter",
+    category: "Movies",
+    excerpt:
+      "A recap movie with newly animated footage will screen worldwide alongside the Japanese release.",
+    date: "Jun 24, 2026",
+    image: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx199-sWefXJvXkDOb.jpg",
+  },
+  {
+    id: "n-miss-kobayashi-s-dragon-maid-24",
+    title: "Miss Kobayashi's Dragon Maid source manga enters its final arc",
+    category: "Manga",
+    excerpt:
+      "The author announces the story is heading into its climax as volume sales surge.",
+    date: "Jun 21, 2026",
+    image: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21776-bwPaYKhnKfUs.png",
+  },
+  {
+    id: "n-kaguya-sama-love-is-war-25",
+    title: "Kaguya-sama: Love is War? director breaks down the studio's toughest cut",
+    category: "Interview",
+    excerpt:
+      "A candid look at the storyboards, retakes and compositing behind the season's standout episode.",
+    date: "Jun 19, 2026",
+    image: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx112641-zoGC8d6FaPXU.jpg",
+  },
+  {
+    id: "n-attack-on-titan-season-3-26",
+    title: "Attack on Titan Season 3 announces a console action game for 2027",
+    category: "Games",
+    excerpt:
+      "A new title adapts the series' biggest battles with a full voice cast returning.",
+    date: "Jun 17, 2026",
+    image: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx99147-AiPDD8cwlCfi.jpg",
+  },
+  {
+    id: "n-steins-gate-27",
+    title: "Steins;Gate reveals its opening theme artist and episode count",
+    category: "Release",
+    excerpt:
+      "Fans get a first listen to the OP alongside confirmation of a two-cour run.",
+    date: "Jun 15, 2026",
+    image: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx9253-tIUXF2gfU8Sg.jpg",
+  },
+  {
     id: "aot-final-rerelease",
     title: "One Piece: Elbaf arc gets confirmed October 5, 2026 premiere",
     category: "Release",
