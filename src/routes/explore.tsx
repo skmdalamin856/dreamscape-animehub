@@ -1,11 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { z } from "zod";
 import { Search, SlidersHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AnimeCard, AnimeCardSkeleton } from "@/components/site/AnimeCard";
 import { animeList, genres } from "@/data/anime";
 
+const searchSchema = z.object({
+  q: z.string().optional().default(""),
+});
+
 export const Route = createFileRoute("/explore")({
+  validateSearch: searchSchema,
   head: () => ({
     meta: [
       { title: "Explore Anime — AnimeVerse" },
@@ -27,7 +33,12 @@ const formats = ["All", "TV", "Movie", "ONA", "OVA"] as const;
 const sorts = ["Most Popular", "Highest Rated", "Newest", "Alphabetical"] as const;
 
 function Explore() {
-  const [query, setQuery] = useState("");
+  const { q } = Route.useSearch();
+  const [query, setQuery] = useState(q ?? "");
+
+  useEffect(() => {
+    setQuery(q ?? "");
+  }, [q]);
   const [format, setFormat] = useState<(typeof formats)[number]>("All");
   const [genre, setGenre] = useState<string | null>(null);
   const [sort, setSort] = useState<(typeof sorts)[number]>("Most Popular");

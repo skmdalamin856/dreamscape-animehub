@@ -1,8 +1,9 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Bell, Crown, LogOut, Menu, Search, Sparkles, X } from "lucide-react";
+import { Bell, Crown, LogOut, Menu, Sparkles, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
+import { SearchBox } from "@/components/site/SearchBox";
 
 const links = [
   { to: "/", label: "Home" },
@@ -67,14 +68,7 @@ export function Navbar() {
         </div>
 
         <div className="ml-auto flex items-center gap-2">
-          <div className="glass hidden h-9 items-center gap-2 rounded-full px-3 lg:flex">
-            <Search className="size-4 text-muted-foreground" />
-            <input
-              placeholder="Search anime…"
-              aria-label="Search anime"
-              className="w-32 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
-            />
-          </div>
+          <SearchBox className="hidden w-56 lg:block" />
           <Button variant="ghost" size="icon" className="rounded-full" aria-label="Notifications">
             <Bell className="size-4" />
           </Button>
@@ -115,6 +109,7 @@ export function Navbar() {
 
       {open && (
         <div className="glass animate-rise mx-4 mb-3 rounded-2xl p-3 md:hidden">
+          <SearchBox className="mb-2" onNavigate={() => setOpen(false)} />
           {links.map((l) => (
             <Link
               key={l.to}
