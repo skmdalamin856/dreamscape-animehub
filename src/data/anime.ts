@@ -1027,7 +1027,7 @@ export const animeList: Anime[] = [
     synopsis: "The war for Paradis zeroes in on Shiganshina just as Jaegerists have seized control. After taking a huge blow from a surprise attack led by Eren, Marley swiftly acts to return the favor. With Zeke\u2019s true plan revealed and a military forced under new rule,\u2026",
   },
   {
-    id: "kaguya-sama-love-is-war",
+    id: "kaguya-sama-love-is-war-2",
     trailerId: "_NkxM_uLUpw",
     title: "Kaguya-sama: Love is War?",
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx112641-zoGC8d6FaPXU.jpg",
