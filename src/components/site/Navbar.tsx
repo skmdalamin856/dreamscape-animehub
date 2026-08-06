@@ -1,7 +1,8 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Bell, Menu, Search, Sparkles, X } from "lucide-react";
+import { Bell, Crown, LogOut, Menu, Search, Sparkles, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useAuth } from "@/hooks/useAuth";
 
 const links = [
   { to: "/", label: "Home" },
@@ -13,6 +14,8 @@ const links = [
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { user, displayName, signOut } = useAuth();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -21,13 +24,19 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  async function handleSignOut() {
+    await signOut();
+    setOpen(false);
+    navigate({ to: "/", replace: true });
+  }
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
         scrolled ? "glass" : "bg-transparent"
       }`}
     >
-      <nav className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-4 sm:px-6">
+      <nav className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6">
         <Link to="/" className="flex items-center gap-2">
           <span className="bg-aurora flex size-8 items-center justify-center rounded-xl text-primary-foreground">
             <Sparkles className="size-4" />
@@ -48,6 +57,13 @@ export function Navbar() {
               {l.label}
             </Link>
           ))}
+          <Link
+            to="/creator"
+            className="bg-aurora ml-1 flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold text-primary-foreground shadow-[0_0_24px_-4px_hsl(258_90%_66%/0.9)] ring-1 ring-white/20 transition-transform hover:scale-105 data-[status=active]:scale-105"
+          >
+            <Crown className="size-4" />
+            Creator
+          </Link>
         </div>
 
         <div className="ml-auto flex items-center gap-2">
@@ -56,18 +72,35 @@ export function Navbar() {
             <input
               placeholder="Search anime…"
               aria-label="Search anime"
-              className="w-40 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+              className="w-32 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
             />
           </div>
           <Button variant="ghost" size="icon" className="rounded-full" aria-label="Notifications">
             <Bell className="size-4" />
           </Button>
-          <Button variant="ghost" className="hidden rounded-full sm:inline-flex">
-            Log in
-          </Button>
-          <Button className="bg-aurora hidden rounded-full text-primary-foreground sm:inline-flex">
-            Sign up
-          </Button>
+          {user ? (
+            <>
+              <span className="hidden max-w-[10rem] truncate text-sm text-muted-foreground sm:inline">
+                {displayName}
+              </span>
+              <Button
+                variant="ghost"
+                className="hidden rounded-full sm:inline-flex"
+                onClick={handleSignOut}
+              >
+                <LogOut className="mr-1 size-4" /> Log out
+              </Button>
+            </>
+          ) : (
+            <>
+              <Button asChild variant="ghost" className="hidden rounded-full sm:inline-flex">
+                <Link to="/auth">Log in</Link>
+              </Button>
+              <Button asChild className="bg-aurora hidden rounded-full text-primary-foreground sm:inline-flex">
+                <Link to="/auth">Sign up</Link>
+              </Button>
+            </>
+          )}
           <Button
             variant="ghost"
             size="icon"
@@ -92,11 +125,32 @@ export function Navbar() {
               {l.label}
             </Link>
           ))}
+          <Link
+            to="/creator"
+            onClick={() => setOpen(false)}
+            className="bg-aurora mt-2 flex items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold text-primary-foreground ring-1 ring-white/20"
+          >
+            <Crown className="size-4" /> Creator
+          </Link>
           <div className="mt-2 flex gap-2">
-            <Button variant="secondary" className="flex-1 rounded-xl">
-              Log in
-            </Button>
-            <Button className="bg-aurora flex-1 rounded-xl text-primary-foreground">Sign up</Button>
+            {user ? (
+              <Button variant="secondary" className="flex-1 rounded-xl" onClick={handleSignOut}>
+                Log out
+              </Button>
+            ) : (
+              <>
+                <Button asChild variant="secondary" className="flex-1 rounded-xl">
+                  <Link to="/auth" onClick={() => setOpen(false)}>
+                    Log in
+                  </Link>
+                </Button>
+                <Button asChild className="bg-aurora flex-1 rounded-xl text-primary-foreground">
+                  <Link to="/auth" onClick={() => setOpen(false)}>
+                    Sign up
+                  </Link>
+                </Button>
+              </>
+            )}
           </div>
         </div>
       )}
