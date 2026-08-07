@@ -1,4 +1,5 @@
 import type { Anime } from "./anime";
+import { FRANCHISE } from "./franchise";
 
 function hash(str: string) {
   let h = 2166136261;
@@ -24,6 +25,8 @@ export type Season = {
   number: number;
   title: string;
   year: number;
+  trailerId?: string | undefined;
+  cover?: string | undefined;
   episodes: Episode[];
 };
 
@@ -88,6 +91,37 @@ export function getSeasons(anime: Anime): Season[] {
         ],
       },
     ];
+  }
+
+  const franchise = FRANCHISE[anime.id];
+  if (franchise && franchise.length > 0) {
+    let n = 0;
+    return franchise.map((entry, i) => {
+      const count = Math.max(1, Math.min(entry.episodes, 220));
+      const episodes: Episode[] = [];
+      for (let e = 1; e <= count; e++) {
+        n += 1;
+        const k = seed + n * 7;
+        episodes.push({
+          number: n,
+          seasonNumber: i + 1,
+          episodeInSeason: e,
+          title: TITLE_WORDS[k % TITLE_WORDS.length] as string,
+          duration: `${22 + (k % 4)} min`,
+          airDate: `${MONTHS[(k + e) % 12]} ${(k % 27) + 1}, ${entry.year || anime.year}`,
+          synopsis: `Episode ${e} of ${entry.title}. The story pushes forward as new stakes surface for the main cast.`,
+          thumbnail: entry.cover || anime.poster,
+        });
+      }
+      return {
+        number: i + 1,
+        title: franchise.length === 1 ? "Season 1" : `Season ${i + 1}`,
+        year: entry.year || anime.year,
+        trailerId: entry.trailerId,
+        cover: entry.cover,
+        episodes,
+      } satisfies Season;
+    });
   }
 
   const perSeason = total > 120 ? 26 : total > 60 ? 24 : total > 26 ? 13 : total;
