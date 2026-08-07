@@ -25,6 +25,7 @@ export type Season = {
   number: number;
   title: string;
   year: number;
+  name?: string | undefined;
   trailerId?: string | undefined;
   cover?: string | undefined;
   episodes: Episode[];
@@ -115,7 +116,8 @@ export function getSeasons(anime: Anime): Season[] {
       }
       return {
         number: i + 1,
-        title: franchise.length === 1 ? "Season 1" : `Season ${i + 1}`,
+        title: `Season ${i + 1}`,
+        name: entry.title,
         year: entry.year || anime.year,
         trailerId: entry.trailerId,
         cover: entry.cover,
