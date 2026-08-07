@@ -12,7 +12,7 @@ import {
 import { animeList } from "@/data/anime";
 import { getSeasons, QUALITIES, AUDIO_TRACKS, type Quality, type AudioTrack } from "@/data/episodes";
 
-export const Route = createFileRoute("/watch/")({
+export const Route = createFileRoute("/watch/$id")({
   loader: ({ params }) => {
     const anime = animeList.find((a) => a.id === params.id);
     if (!anime) throw notFound();
