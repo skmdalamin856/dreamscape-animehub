@@ -146,12 +146,14 @@ function AnimeDetail() {
                   </Link>
                 </Button>
                 <Button
-                  className="bg-aurora rounded-full text-primary-foreground"
+                  variant="secondary"
+                  size="lg"
+                  className="rounded-full"
                   onClick={() => setTrailerOpen(true)}
                 >
                   <Play className="size-4 fill-current" /> Watch trailer
                 </Button>
-                <Button variant="secondary" className="rounded-full">
+                <Button variant="secondary" size="lg" className="rounded-full">
                   <Bookmark className="size-4" /> Add to collection
                 </Button>
               </div>
