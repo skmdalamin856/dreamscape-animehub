@@ -230,3 +230,26 @@
 @utility animate-rise {
   animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+
+@keyframes glow-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 oklch(0.63 0.213 296.5 / 0.55);
+    transform: translateY(0);
+  }
+  50% {
+    box-shadow: 0 0 34px 6px oklch(0.63 0.213 296.5 / 0.45);
+    transform: translateY(-2px);
+  }
+}
+
+@utility animate-glow-pulse {
+  animation: glow-pulse 2.4s ease-in-out infinite;
+}
+
+@utility hover-scale {
+  transition: transform 0.2s ease;
+  &:hover {
+    transform: scale(1.05);
+  }
+}
