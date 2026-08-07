@@ -1,6 +1,6 @@
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowLeft, Bookmark, Play, Star, TrendingUp } from "lucide-react";
+import { ArrowLeft, Bookmark, MonitorPlay, Play, Star, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { animeList } from "@/data/anime";
 import { getAnimeStats } from "@/data/animeStats";
@@ -136,6 +136,15 @@ function AnimeDetail() {
               <p className="mt-6 max-w-3xl text-muted-foreground">{anime.synopsis}</p>
 
               <div className="mt-7 flex flex-wrap gap-3">
+                <Button
+                  asChild
+                  size="lg"
+                  className="bg-aurora animate-glow-pulse hover-scale rounded-full px-8 text-base font-semibold text-primary-foreground"
+                >
+                  <Link to="/watch/$id" params={{ id: anime.id }}>
+                    <MonitorPlay className="size-5" /> Watch
+                  </Link>
+                </Button>
                 <Button
                   className="bg-aurora rounded-full text-primary-foreground"
                   onClick={() => setTrailerOpen(true)}
