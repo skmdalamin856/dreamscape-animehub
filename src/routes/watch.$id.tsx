@@ -70,6 +70,8 @@ function WatchPage() {
   const allEpisodes = useMemo(() => seasons.flatMap((s) => s.episodes), [seasons]);
   const current = allEpisodes.find((e) => e.number === episodeNumber) ?? allEpisodes[0]!;
   const season = seasons[seasonIndex] ?? seasons[0]!;
+  const currentSeason = seasons[current.seasonNumber - 1] ?? season;
+  const videoId = currentSeason.trailerId ?? anime.trailerId;
 
   const goTo = (n: number) => {
     const ep = allEpisodes.find((e) => e.number === n);
@@ -93,10 +95,10 @@ function WatchPage() {
         <div>
           <div className="relative overflow-hidden rounded-2xl border border-border/60 bg-black shadow-[var(--shadow-glow)]">
             <div className="aspect-video w-full">
-              {anime.trailerId ? (
+              {videoId ? (
                 <iframe
-                  key={`${anime.trailerId}-${current.number}`}
-                  src={`https://www.youtube-nocookie.com/embed/${anime.trailerId}?rel=0`}
+                  key={`${videoId}-${current.number}`}
+                  src={`https://www.youtube-nocookie.com/embed/${videoId}?rel=0`}
                   title={`${anime.title} — episode ${current.number}`}
                   className="h-full w-full"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -197,6 +199,7 @@ function WatchPage() {
             </div>
 
             <p className="mt-3 px-1 text-xs text-muted-foreground">
+              {season.name ? `${season.name} · ` : ""}
               {season.episodes.length} episodes · {season.year}
             </p>
 
