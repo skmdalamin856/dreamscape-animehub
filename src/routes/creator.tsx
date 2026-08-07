@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Crown, Mail, Sparkles } from "lucide-react";
+import { Mail, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import alaminPhoto from "@/assets/alamin.png.asset.json";
 
 export const Route = createFileRoute("/creator")({
   head: () => ({
@@ -28,9 +29,14 @@ function Creator() {
     <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6">
       <div className="glass animate-rise relative overflow-hidden rounded-3xl p-8 text-center sm:p-14">
         <div className="bg-aurora absolute -top-24 -right-24 size-64 rounded-full opacity-20 blur-3xl" />
-        <span className="bg-aurora mx-auto flex size-16 items-center justify-center rounded-2xl text-primary-foreground">
-          <Crown className="size-8" />
-        </span>
+        <div className="bg-aurora mx-auto size-40 rounded-full p-[3px] shadow-[var(--shadow-glow)] sm:size-48">
+          <img
+            src={alaminPhoto.url}
+            alt="Alamin, creator of AnimeVerse"
+            className="size-full rounded-full object-cover object-top"
+            loading="lazy"
+          />
+        </div>
         <p className="mt-6 text-xs font-semibold tracking-[0.2em] text-primary uppercase">
           Website Creator
         </p>
