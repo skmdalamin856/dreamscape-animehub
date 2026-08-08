@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Check, FolderPlus, Plus, Search, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { animeList } from "@/data/anime";
+import { catalog } from "@/data/catalog";
 import { useCollections } from "@/hooks/useCollections";
 import { toast } from "sonner";
 
@@ -38,11 +38,11 @@ function CollectionPage() {
   const picker = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return [];
-    return animeList.filter((a) => a.title.toLowerCase().includes(q)).slice(0, 12);
+    return catalog.filter((a) => a.title.toLowerCase().includes(q)).slice(0, 12);
   }, [query]);
 
   const items = useMemo(
-    () => (active ? animeList.filter((a) => active.animeIds.includes(a.id)) : []),
+    () => (active ? catalog.filter((a) => active.animeIds.includes(a.id)) : []),
     [active],
   );
 

@@ -1,5 +1,5 @@
 import type { Anime } from "./anime";
-import { FRANCHISE } from "./franchise";
+import { FRANCHISE, type SeasonKind } from "./franchise";
 
 function hash(str: string) {
   let h = 2166136261;
@@ -25,6 +25,8 @@ export type Season = {
   number: number;
   title: string;
   year: number;
+  kind: SeasonKind;
+  sourceId?: string | undefined;
   name?: string | undefined;
   trailerId?: string | undefined;
   cover?: string | undefined;
@@ -78,6 +80,8 @@ export function getSeasons(anime: Anime): Season[] {
         number: 1,
         title: "Feature film",
         year: anime.year,
+        kind: "Movie",
+        sourceId: anime.id,
         episodes: [
           {
             number: 1,
@@ -98,7 +102,7 @@ export function getSeasons(anime: Anime): Season[] {
   if (franchise && franchise.length > 0) {
     let n = 0;
     return franchise.map((entry, i) => {
-      const count = Math.max(1, Math.min(entry.episodes, 220));
+      const count = Math.max(1, Math.min(entry.episodes, 1200));
       const episodes: Episode[] = [];
       for (let e = 1; e <= count; e++) {
         n += 1;
@@ -116,8 +120,13 @@ export function getSeasons(anime: Anime): Season[] {
       }
       return {
         number: i + 1,
-        title: `Season ${i + 1}`,
+        title:
+          entry.kind === "Season"
+            ? `Season ${franchise.slice(0, i + 1).filter((s) => s.kind === "Season").length}`
+            : entry.kind,
         name: entry.title,
+        kind: entry.kind,
+        sourceId: entry.id,
         year: entry.year || anime.year,
         trailerId: entry.trailerId,
         cover: entry.cover,
@@ -156,6 +165,8 @@ export function getSeasons(anime: Anime): Season[] {
       number: s,
       title: seasonCount === 1 ? "Season 1" : `Season ${s}`,
       year: anime.year + s - 1,
+      kind: "Season",
+      sourceId: anime.id,
       episodes,
     });
   }

@@ -123,7 +123,7 @@ export const animeList: Anime[] = [
     poster: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21-ELSYx3yMPcKM.jpg",
     year: 1999,
     rating: 8.7,
-    episodes: 1,
+    episodes: 1140,
     status: "Ongoing",
     format: "TV",
     studio: "Toei Animation",

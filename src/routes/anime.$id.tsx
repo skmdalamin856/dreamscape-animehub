@@ -1,15 +1,20 @@
-import { createFileRoute, notFound, Link } from "@tanstack/react-router";
+import { createFileRoute, notFound, redirect, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowLeft, Bookmark, MonitorPlay, Play, Star, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { animeList } from "@/data/anime";
+import { catalog, getAnimeById } from "@/data/catalog";
+import { getSeasons } from "@/data/episodes";
+import { isFranchiseChild, resolveAnimeId } from "@/data/franchise";
 import { getAnimeStats } from "@/data/animeStats";
 import { AnimeCard } from "@/components/site/AnimeCard";
 import { TrailerDialog } from "@/components/site/TrailerDialog";
 
 export const Route = createFileRoute("/anime/$id")({
   loader: ({ params }) => {
-    const anime = animeList.find((a) => a.id === params.id);
+    if (isFranchiseChild(params.id)) {
+      throw redirect({ to: "/anime/$id", params: { id: resolveAnimeId(params.id) } });
+    }
+    const anime = getAnimeById(params.id);
     if (!anime) throw notFound();
     return { anime };
   },
@@ -76,7 +81,11 @@ function AnimeDetail() {
   const stats = getAnimeStats(anime);
   const [trailerOpen, setTrailerOpen] = useState(false);
 
-  const similar = animeList
+  const seasons = getSeasons(anime);
+  const tvSeasons = seasons.filter((s) => s.kind === "Season");
+  const extras = seasons.filter((s) => s.kind !== "Season");
+
+  const similar = catalog
     .filter((a) => a.id !== anime.id && a.genres.some((g) => anime.genres.includes(g)))
     .slice(0, 6);
 
@@ -186,6 +195,43 @@ function AnimeDetail() {
             <Stat label="Production budget" value={stats.budget} />
             <Stat label="Community members" value={stats.members} />
             <Stat label="Favorites" value={stats.favorites} />
+          </div>
+        </section>
+
+        <section className="mt-14">
+          <h2 className="text-2xl font-bold">Seasons & episodes</h2>
+          <p className="mt-2 text-sm text-muted-foreground">
+            {tvSeasons.length} season{tvSeasons.length === 1 ? "" : "s"} ·{" "}
+            {seasons.reduce((n, s) => n + s.episodes.length, 0)} entries
+            {extras.length > 0 ? ` · ${extras.length} movie/OVA/special` : ""}
+          </p>
+          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {seasons.map((s) => (
+              <Link
+                key={`${s.kind}-${s.number}`}
+                to="/watch/$id"
+                params={{ id: anime.id }}
+                search={{ s: s.number }}
+                className="glass glow-hover flex items-center gap-3 rounded-2xl p-3"
+              >
+                <img
+                  src={s.cover ?? anime.poster}
+                  alt=""
+                  aria-hidden
+                  loading="lazy"
+                  className="size-16 shrink-0 rounded-xl object-cover"
+                />
+                <span className="min-w-0">
+                  <span className="block text-xs font-semibold tracking-wide text-primary uppercase">
+                    {s.title}
+                  </span>
+                  <span className="block truncate text-sm font-medium">{s.name ?? anime.title}</span>
+                  <span className="block text-xs text-muted-foreground">
+                    {s.episodes.length} ep · {s.year}
+                  </span>
+                </span>
+              </Link>
+            ))}
           </div>
         </section>
 

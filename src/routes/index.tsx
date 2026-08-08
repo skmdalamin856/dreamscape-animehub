@@ -2,7 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Flame, Library, Play, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AnimeCard } from "@/components/site/AnimeCard";
-import { animeList, genres, newsItems } from "@/data/anime";
+import { genres, newsItems } from "@/data/anime";
+import { catalog } from "@/data/catalog";
 import hero from "@/assets/hero.jpg";
 
 export const Route = createFileRoute("/")({
@@ -31,7 +32,7 @@ function Row({
 }: {
   title: string;
   eyebrow?: string;
-  items: typeof animeList;
+  items: typeof catalog;
 }) {
   return (
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
@@ -61,7 +62,7 @@ function Row({
 }
 
 function Index() {
-  const featured = animeList[4]!;
+  const featured = catalog[4]!;
 
   return (
     <>
@@ -122,7 +123,7 @@ function Index() {
         </div>
       </section>
 
-      <Row eyebrow="Right now" title="Trending Today" items={animeList} />
+      <Row eyebrow="Right now" title="Trending Today" items={catalog} />
 
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
         <div className="glass grid gap-8 overflow-hidden rounded-3xl p-6 md:grid-cols-[300px_1fr] md:p-8">
@@ -171,7 +172,7 @@ function Index() {
         </div>
       </section>
 
-      <Row eyebrow="Highest scored" title="Top Rated" items={[...animeList].reverse()} />
+      <Row eyebrow="Highest scored" title="Top Rated" items={[...catalog].reverse()} />
 
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
         <h2 className="text-2xl font-bold sm:text-3xl">Popular Genres</h2>
