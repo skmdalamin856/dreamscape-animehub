@@ -195,7 +195,7 @@ function WatchPage() {
             <div className="mt-3 flex flex-wrap gap-2">
               {seasons.map((s, i) => (
                 <button
-                  key={s.number}
+                  key={`${s.kind}-${s.number}`}
                   onClick={() => setSeasonIndex(i)}
                   className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
                     i === seasonIndex
@@ -206,6 +206,27 @@ function WatchPage() {
                   {s.title}
                 </button>
               ))}
+            </div>
+
+            <div className="mt-3 flex items-center gap-2">
+              <Button
+                size="sm"
+                variant="secondary"
+                className="rounded-full"
+                disabled={seasonIndex <= 0}
+                onClick={() => setSeasonIndex(seasonIndex - 1)}
+              >
+                <SkipBack className="size-4" /> Prev season
+              </Button>
+              <Button
+                size="sm"
+                variant="secondary"
+                className="rounded-full"
+                disabled={seasonIndex >= seasons.length - 1}
+                onClick={() => setSeasonIndex(seasonIndex + 1)}
+              >
+                Next season <SkipForward className="size-4" />
+              </Button>
             </div>
 
             <p className="mt-3 px-1 text-xs text-muted-foreground">
