@@ -1,15 +1,20 @@
-import { createFileRoute, notFound, Link } from "@tanstack/react-router";
+import { createFileRoute, notFound, redirect, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowLeft, Bookmark, MonitorPlay, Play, Star, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { animeList } from "@/data/anime";
+import { catalog, getAnimeById } from "@/data/catalog";
+import { getSeasons } from "@/data/episodes";
+import { isFranchiseChild, resolveAnimeId } from "@/data/franchise";
 import { getAnimeStats } from "@/data/animeStats";
 import { AnimeCard } from "@/components/site/AnimeCard";
 import { TrailerDialog } from "@/components/site/TrailerDialog";
 
 export const Route = createFileRoute("/anime/$id")({
   loader: ({ params }) => {
-    const anime = animeList.find((a) => a.id === params.id);
+    if (isFranchiseChild(params.id)) {
+      throw redirect({ to: "/anime/$id", params: { id: resolveAnimeId(params.id) } });
+    }
+    const anime = getAnimeById(params.id);
     if (!anime) throw notFound();
     return { anime };
   },
@@ -76,7 +81,11 @@ function AnimeDetail() {
   const stats = getAnimeStats(anime);
   const [trailerOpen, setTrailerOpen] = useState(false);
 
-  const similar = animeList
+  const seasons = getSeasons(anime);
+  const tvSeasons = seasons.filter((s) => s.kind === "Season");
+  const extras = seasons.filter((s) => s.kind !== "Season");
+
+  const similar = catalog
     .filter((a) => a.id !== anime.id && a.genres.some((g) => anime.genres.includes(g)))
     .slice(0, 6);
 
