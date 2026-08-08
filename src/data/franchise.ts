@@ -121,28 +121,27 @@ function kindOf(anime: Anime, override?: SeasonKind): SeasonKind {
 }
 
 /** parentId -> resolved seasons, built from the catalogue (single source of truth). */
-export const FRANCHISE: Record<string, FranchiseSeason[]> = Object.fromEntries(
-  Object.entries(FRANCHISE_PARTS)
-    .map(([parentId, parts]) => {
-      const seasons = parts
-        .map((part) => {
-          const entry = byId.get(part.id);
-          if (!entry) return null;
-          return {
-            id: entry.id,
-            title: part.label ?? entry.title,
-            kind: kindOf(entry, part.kind),
-            episodes: entry.episodes,
-            year: entry.year,
-            trailerId: entry.trailerId,
-            cover: entry.poster,
-          } satisfies FranchiseSeason;
-        })
-        .filter((s): s is FranchiseSeason => s !== null);
-      return [parentId, seasons] as const;
-    })
-    .filter(([, seasons]) => seasons.length > 0),
-);
+export const FRANCHISE: Record<string, FranchiseSeason[]> = (() => {
+  const out: Record<string, FranchiseSeason[]> = {};
+  for (const [parentId, parts] of Object.entries(FRANCHISE_PARTS)) {
+    const seasons: FranchiseSeason[] = [];
+    for (const part of parts) {
+      const entry = byId.get(part.id);
+      if (!entry) continue;
+      seasons.push({
+        id: entry.id,
+        title: part.label ?? entry.title,
+        kind: kindOf(entry, part.kind),
+        episodes: entry.episodes,
+        year: entry.year,
+        trailerId: entry.trailerId,
+        cover: entry.poster,
+      });
+    }
+    if (seasons.length > 0) out[parentId] = seasons;
+  }
+  return out;
+})();
 
 /** child entry id -> parent franchise id */
 export const CHILD_TO_PARENT: Record<string, string> = (() => {
