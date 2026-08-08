@@ -15,6 +15,8 @@ import { Route as CollectionRouteImport } from './routes/collection'
 import { Route as CreatorRouteImport } from './routes/creator'
 import { Route as ExploreRouteImport } from './routes/explore'
 import { Route as NewsRouteImport } from './routes/news'
+import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as AnimeIdRouteImport } from './routes/anime.$id'
 import { Route as WatchIdRouteImport } from './routes/watch.$id'
 
@@ -48,6 +50,16 @@ const NewsRoute = NewsRouteImport.update({
   path: '/news',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AnimeIdRoute = AnimeIdRouteImport.update({
   id: '/anime/$id',
   path: '/anime/$id',
@@ -66,6 +78,8 @@ export interface FileRoutesByFullPath {
   '/creator': typeof CreatorRoute
   '/explore': typeof ExploreRoute
   '/news': typeof NewsRoute
+  '/profile': typeof ProfileRoute
+  '/settings': typeof SettingsRoute
   '/anime/$id': typeof AnimeIdRoute
   '/watch/$id': typeof WatchIdRoute
 }
@@ -76,6 +90,8 @@ export interface FileRoutesByTo {
   '/creator': typeof CreatorRoute
   '/explore': typeof ExploreRoute
   '/news': typeof NewsRoute
+  '/profile': typeof ProfileRoute
+  '/settings': typeof SettingsRoute
   '/anime/$id': typeof AnimeIdRoute
   '/watch/$id': typeof WatchIdRoute
 }
@@ -87,6 +103,8 @@ export interface FileRoutesById {
   '/creator': typeof CreatorRoute
   '/explore': typeof ExploreRoute
   '/news': typeof NewsRoute
+  '/profile': typeof ProfileRoute
+  '/settings': typeof SettingsRoute
   '/anime/$id': typeof AnimeIdRoute
   '/watch/$id': typeof WatchIdRoute
 }
@@ -99,6 +117,8 @@ export interface FileRouteTypes {
     | '/creator'
     | '/explore'
     | '/news'
+    | '/profile'
+    | '/settings'
     | '/anime/$id'
     | '/watch/$id'
   fileRoutesByTo: FileRoutesByTo
@@ -109,6 +129,8 @@ export interface FileRouteTypes {
     | '/creator'
     | '/explore'
     | '/news'
+    | '/profile'
+    | '/settings'
     | '/anime/$id'
     | '/watch/$id'
   id:
@@ -119,6 +141,8 @@ export interface FileRouteTypes {
     | '/creator'
     | '/explore'
     | '/news'
+    | '/profile'
+    | '/settings'
     | '/anime/$id'
     | '/watch/$id'
   fileRoutesById: FileRoutesById
@@ -130,6 +154,8 @@ export interface RootRouteChildren {
   CreatorRoute: typeof CreatorRoute
   ExploreRoute: typeof ExploreRoute
   NewsRoute: typeof NewsRoute
+  ProfileRoute: typeof ProfileRoute
+  SettingsRoute: typeof SettingsRoute
   AnimeIdRoute: typeof AnimeIdRoute
   WatchIdRoute: typeof WatchIdRoute
 }
@@ -178,6 +204,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NewsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/anime/$id': {
       id: '/anime/$id'
       path: '/anime/$id'
@@ -202,9 +242,21 @@ const rootRouteChildren: RootRouteChildren = {
   CreatorRoute: CreatorRoute,
   ExploreRoute: ExploreRoute,
   NewsRoute: NewsRoute,
+  ProfileRoute: ProfileRoute,
+  SettingsRoute: SettingsRoute,
   AnimeIdRoute: AnimeIdRoute,
   WatchIdRoute: WatchIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
