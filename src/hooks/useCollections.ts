@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
+import { resolveAnimeId } from "@/data/franchise";
+import { isCanonicalId } from "@/data/catalog";
 
 export type Collection = {
   id: string;
@@ -14,7 +16,20 @@ function read(): Collection[] {
   if (typeof window === "undefined") return [];
   try {
     const raw = window.localStorage.getItem(KEY);
-    return raw ? (JSON.parse(raw) as Collection[]) : [];
+    if (!raw) return [];
+    const parsed = JSON.parse(raw) as Collection[];
+    if (!Array.isArray(parsed)) return [];
+    const seenCollectionIds = new Set<string>();
+    return parsed
+      .filter((c) => c && typeof c.id === "string" && !seenCollectionIds.has(c.id) && seenCollectionIds.add(c.id))
+      .map((c) => ({
+        ...c,
+        // Migrate legacy per-season ids to their parent franchise id and drop
+        // duplicates / entries no longer in the catalogue.
+        animeIds: Array.from(
+          new Set((c.animeIds ?? []).map(resolveAnimeId).filter(isCanonicalId)),
+        ),
+      }));
   } catch {
     return [];
   }
@@ -59,7 +74,9 @@ export function useCollections() {
   );
 
   const toggleAnime = useCallback(
-    (collectionId: string, animeId: string) =>
+    (collectionId: string, rawAnimeId: string) => {
+      const animeId = resolveAnimeId(rawAnimeId);
+      if (!isCanonicalId(animeId)) return;
       persist(
         read().map((c) =>
           c.id === collectionId
@@ -71,7 +88,8 @@ export function useCollections() {
               }
             : c,
         ),
-      ),
+      );
+    },
     [persist],
   );
 
