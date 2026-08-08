@@ -1,5 +1,6 @@
-import { createFileRoute, notFound, Link } from "@tanstack/react-router";
+import { createFileRoute, notFound, redirect, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
+import { z } from "zod";
 import { ArrowLeft, Check, ChevronDown, Play, Settings, SkipBack, SkipForward, Volume2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -9,12 +10,17 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { animeList } from "@/data/anime";
+import { getAnimeById } from "@/data/catalog";
+import { isFranchiseChild, resolveAnimeId } from "@/data/franchise";
 import { getSeasons, QUALITIES, AUDIO_TRACKS, type Quality, type AudioTrack } from "@/data/episodes";
 
 export const Route = createFileRoute("/watch/$id")({
+  validateSearch: z.object({ s: z.coerce.number().int().min(1).optional() }),
   loader: ({ params }) => {
-    const anime = animeList.find((a) => a.id === params.id);
+    if (isFranchiseChild(params.id)) {
+      throw redirect({ to: "/watch/$id", params: { id: resolveAnimeId(params.id) } });
+    }
+    const anime = getAnimeById(params.id);
     if (!anime) throw notFound();
     return { anime };
   },
@@ -60,10 +66,14 @@ function WatchNotFound() {
 
 function WatchPage() {
   const { anime } = Route.useLoaderData();
+  const { s: seasonParam } = Route.useSearch();
   const seasons = useMemo(() => getSeasons(anime), [anime]);
 
-  const [seasonIndex, setSeasonIndex] = useState(0);
-  const [episodeNumber, setEpisodeNumber] = useState(seasons[0]?.episodes[0]?.number ?? 1);
+  const initialIndex = Math.min(Math.max((seasonParam ?? 1) - 1, 0), seasons.length - 1);
+  const [seasonIndex, setSeasonIndex] = useState(initialIndex);
+  const [episodeNumber, setEpisodeNumber] = useState(
+    seasons[initialIndex]?.episodes[0]?.number ?? 1,
+  );
   const [quality, setQuality] = useState<Quality>("1080p");
   const [audio, setAudio] = useState<AudioTrack>("English Dub");
 
