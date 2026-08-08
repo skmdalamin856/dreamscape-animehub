@@ -4,7 +4,8 @@ import { z } from "zod";
 import { Search, SlidersHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AnimeCard, AnimeCardSkeleton } from "@/components/site/AnimeCard";
-import { animeList, genres } from "@/data/anime";
+import { genres } from "@/data/anime";
+import { catalog } from "@/data/catalog";
 
 const searchSchema = z.object({
   q: z.string().optional().default(""),
@@ -44,7 +45,7 @@ function Explore() {
   const [sort, setSort] = useState<(typeof sorts)[number]>("Most Popular");
 
   const results = useMemo(() => {
-    let out = animeList.filter(
+    let out = catalog.filter(
       (a) =>
         a.title.toLowerCase().includes(query.toLowerCase()) &&
         (format === "All" || a.format === format) &&

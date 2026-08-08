@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Search, X } from "lucide-react";
-import { animeList } from "@/data/anime";
+import { catalog } from "@/data/catalog";
 
 export function SearchBox({
   className = "",
@@ -21,7 +21,7 @@ export function SearchBox({
   const results = useMemo(() => {
     const term = q.trim().toLowerCase();
     if (!term) return [];
-    return animeList
+    return catalog
       .filter(
         (a) =>
           a.title.toLowerCase().includes(term) ||
