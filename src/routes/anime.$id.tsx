@@ -198,6 +198,43 @@ function AnimeDetail() {
           </div>
         </section>
 
+        <section className="mt-14">
+          <h2 className="text-2xl font-bold">Seasons & episodes</h2>
+          <p className="mt-2 text-sm text-muted-foreground">
+            {tvSeasons.length} season{tvSeasons.length === 1 ? "" : "s"} ·{" "}
+            {seasons.reduce((n, s) => n + s.episodes.length, 0)} entries
+            {extras.length > 0 ? ` · ${extras.length} movie/OVA/special` : ""}
+          </p>
+          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {seasons.map((s) => (
+              <Link
+                key={`${s.kind}-${s.number}`}
+                to="/watch/$id"
+                params={{ id: anime.id }}
+                search={{ s: s.number }}
+                className="glass glow-hover flex items-center gap-3 rounded-2xl p-3"
+              >
+                <img
+                  src={s.cover ?? anime.poster}
+                  alt=""
+                  aria-hidden
+                  loading="lazy"
+                  className="size-16 shrink-0 rounded-xl object-cover"
+                />
+                <span className="min-w-0">
+                  <span className="block text-xs font-semibold tracking-wide text-primary uppercase">
+                    {s.title}
+                  </span>
+                  <span className="block truncate text-sm font-medium">{s.name ?? anime.title}</span>
+                  <span className="block text-xs text-muted-foreground">
+                    {s.episodes.length} ep · {s.year}
+                  </span>
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+
         <div className="mt-14 grid gap-10 lg:grid-cols-[1fr_340px]">
           <section>
             <h2 className="text-2xl font-bold">Latest news about {anime.title}</h2>
