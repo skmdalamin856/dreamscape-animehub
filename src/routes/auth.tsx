@@ -11,9 +11,11 @@ import { lovable } from "@/integrations/lovable/index";
 import { useAuth } from "@/hooks/useAuth";
 
 export const Route = createFileRoute("/auth")({
-  validateSearch: (search: Record<string, unknown>) => ({
-    mode: search['mode'] === "signup" ? ("signup" as const) : ("login" as const),
-    redirect: typeof search['redirect'] === "string" ? (search['redirect'] as string) : undefined,
+  validateSearch: (
+    search: Record<string, unknown>,
+  ): { mode?: "login" | "signup"; redirect?: string } => ({
+    mode: search['mode'] === "signup" ? "signup" : "login",
+    ...(typeof search['redirect'] === "string" ? { redirect: search['redirect'] } : {}),
   }),
   head: () => ({
     meta: [
@@ -40,7 +42,9 @@ const schema = z.object({
 });
 
 function Auth() {
-  const { mode, redirect } = Route.useSearch();
+  const search = Route.useSearch();
+  const mode = search.mode ?? "login";
+  const redirect = search.redirect;
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
