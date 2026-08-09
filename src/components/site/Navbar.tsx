@@ -106,8 +106,10 @@ export function Navbar() {
           <Button
             variant="ghost"
             size="icon"
-            className="rounded-full md:hidden"
+            className="min-h-11 min-w-11 rounded-full md:hidden"
             aria-label="Toggle menu"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
             onClick={() => setOpen((v) => !v)}
           >
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
@@ -116,7 +118,7 @@ export function Navbar() {
       </nav>
 
       {open && (
-        <div className="glass animate-rise mx-4 mb-3 rounded-2xl p-3 md:hidden">
+        <div id="mobile-menu" className="glass animate-rise mx-4 mb-3 rounded-2xl p-3 md:hidden">
           <SearchBox className="mb-2" onNavigate={() => setOpen(false)} />
           {links.map((l) => (
             <Link
