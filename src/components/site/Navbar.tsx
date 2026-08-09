@@ -37,8 +37,11 @@ export function Navbar() {
         scrolled ? "glass" : "bg-transparent"
       }`}
     >
-      <nav className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6">
-        <Link to="/" className="flex items-center gap-2">
+      <nav
+        className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 sm:gap-4 sm:px-6"
+        aria-label="Main navigation"
+      >
+        <Link to="/" className="flex shrink-0 items-center gap-2" aria-label="AnimeVerse home">
           <span className="bg-aurora flex size-8 items-center justify-center rounded-xl text-primary-foreground">
             <Sparkles className="size-4" />
           </span>
@@ -53,6 +56,7 @@ export function Navbar() {
               key={l.to}
               to={l.to}
               activeOptions={{ exact: l.to === "/" }}
+              activeProps={{ "aria-current": "page" }}
               className="rounded-full px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground data-[status=active]:text-foreground"
             >
               {l.label}
@@ -88,10 +92,14 @@ export function Navbar() {
           ) : (
             <>
               <Button asChild variant="ghost" className="hidden rounded-full sm:inline-flex">
-                <Link to="/auth">Log in</Link>
+                <Link to="/auth" search={{ mode: "login" }}>
+                  Log in
+                </Link>
               </Button>
               <Button asChild className="bg-aurora hidden rounded-full text-primary-foreground sm:inline-flex">
-                <Link to="/auth">Sign up</Link>
+                <Link to="/auth" search={{ mode: "signup" }}>
+                  Sign up
+                </Link>
               </Button>
             </>
           )}
@@ -135,12 +143,12 @@ export function Navbar() {
             ) : (
               <>
                 <Button asChild variant="secondary" className="flex-1 rounded-xl">
-                  <Link to="/auth" onClick={() => setOpen(false)}>
+                  <Link to="/auth" search={{ mode: "login" }} onClick={() => setOpen(false)}>
                     Log in
                   </Link>
                 </Button>
                 <Button asChild className="bg-aurora flex-1 rounded-xl text-primary-foreground">
-                  <Link to="/auth" onClick={() => setOpen(false)}>
+                  <Link to="/auth" search={{ mode: "signup" }} onClick={() => setOpen(false)}>
                     Sign up
                   </Link>
                 </Button>
