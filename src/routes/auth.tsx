@@ -11,6 +11,10 @@ import { lovable } from "@/integrations/lovable/index";
 import { useAuth } from "@/hooks/useAuth";
 
 export const Route = createFileRoute("/auth")({
+  validateSearch: (search: Record<string, unknown>) => ({
+    mode: search['mode'] === "signup" ? ("signup" as const) : ("login" as const),
+    redirect: typeof search['redirect'] === "string" ? (search['redirect'] as string) : undefined,
+  }),
   head: () => ({
     meta: [
       { title: "Log in or Sign up — AnimeVerse" },
@@ -24,6 +28,7 @@ export const Route = createFileRoute("/auth")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://aanimeverse.lovable.app/auth" }],
   }),
   component: Auth,
 });
@@ -35,7 +40,7 @@ const schema = z.object({
 });
 
 function Auth() {
-  const [mode, setMode] = useState<"login" | "signup">("login");
+  const { mode, redirect } = Route.useSearch();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -43,9 +48,15 @@ function Auth() {
   const navigate = useNavigate();
   const { session, loading } = useAuth();
 
+  const setMode = (next: "login" | "signup") =>
+    navigate({ to: "/auth", search: (prev) => ({ ...prev, mode: next }) });
+
+  const afterAuth = () =>
+    navigate({ to: (redirect as "/") ?? "/", replace: true });
+
   useEffect(() => {
-    if (!loading && session) navigate({ to: "/", replace: true });
-  }, [loading, session, navigate]);
+    if (!loading && session) navigate({ to: (redirect as "/") ?? "/", replace: true });
+  }, [loading, session, navigate, redirect]);
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -71,7 +82,7 @@ function Auth() {
           return;
         }
         toast.success("Welcome to AnimeVerse!");
-        navigate({ to: "/", replace: true });
+        afterAuth();
       } else {
         const { error } = await supabase.auth.signInWithPassword({
           email: parsed.data.email,
@@ -79,7 +90,7 @@ function Auth() {
         });
         if (error) throw error;
         toast.success("Signed in");
-        navigate({ to: "/", replace: true });
+        afterAuth();
       }
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Something went wrong");
@@ -99,7 +110,7 @@ function Auth() {
       return;
     }
     if (result.redirected) return;
-    navigate({ to: "/", replace: true });
+    afterAuth();
   }
 
   return (
