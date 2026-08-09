@@ -1,12 +1,17 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, FolderPlus, Plus, Search, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { SmartImage } from "@/components/site/SmartImage";
 import { catalog } from "@/data/catalog";
 import { useCollections } from "@/hooks/useCollections";
+import { canonical } from "@/lib/site";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/collection")({
+  validateSearch: (search: Record<string, unknown>) => ({
+    action: search['action'] === "create" ? ("create" as const) : undefined,
+  }),
   head: () => ({
     meta: [
       { title: "My Collections — AnimeVerse" },
@@ -20,18 +25,27 @@ export const Route = createFileRoute("/collection")({
         property: "og:description",
         content: "Create custom anime lists and keep track of everything you want to watch.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: canonical("/collection") }],
   }),
   component: CollectionPage,
 });
 
 function CollectionPage() {
+  const { action } = Route.useSearch();
   const { collections, hydrated, createCollection, removeCollection, toggleAnime } =
     useCollections();
   const [name, setName] = useState("");
   const [desc, setDesc] = useState("");
   const [activeId, setActiveId] = useState<string | null>(null);
   const [query, setQuery] = useState("");
+  const nameRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (action === "create") nameRef.current?.focus();
+  }, [action]);
 
   const active = collections.find((c) => c.id === activeId) ?? collections[0] ?? null;
 
@@ -73,11 +87,14 @@ function CollectionPage() {
               <FolderPlus className="size-4 text-primary" /> New collection
             </p>
             <input
+              ref={nameRef}
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Winter watchlist"
               aria-label="Collection name"
-              className="w-full rounded-xl bg-secondary px-3 py-2 text-sm outline-none placeholder:text-muted-foreground"
+              className={`w-full rounded-xl bg-secondary px-3 py-2 text-sm outline-none placeholder:text-muted-foreground ${
+                action === "create" ? "ring-2 ring-primary" : ""
+              }`}
             />
             <input
               value={desc}
