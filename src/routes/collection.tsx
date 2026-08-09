@@ -9,9 +9,8 @@ import { canonical } from "@/lib/site";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/collection")({
-  validateSearch: (search: Record<string, unknown>) => ({
-    action: search['action'] === "create" ? ("create" as const) : undefined,
-  }),
+  validateSearch: (search: Record<string, unknown>): { action?: "create" } =>
+    search['action'] === "create" ? { action: "create" } : {},
   head: () => ({
     meta: [
       { title: "My Collections — AnimeVerse" },
