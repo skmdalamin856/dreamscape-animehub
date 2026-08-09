@@ -8,6 +8,7 @@ import { isFranchiseChild, resolveAnimeId } from "@/data/franchise";
 import { getAnimeStats } from "@/data/animeStats";
 import { AnimeCard } from "@/components/site/AnimeCard";
 import { TrailerDialog } from "@/components/site/TrailerDialog";
+import { canonical } from "@/lib/site";
 
 export const Route = createFileRoute("/anime/$id")({
   loader: ({ params }) => {
@@ -39,6 +40,28 @@ export const Route = createFileRoute("/anime/$id")({
               { name: "twitter:image", content: anime.poster },
             ]
           : []),
+      ],
+      links: [{ rel: "canonical", href: canonical(`/anime/${anime.id}`) }],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": anime.format === "Movie" ? "Movie" : "TVSeries",
+            name: anime.title,
+            image: anime.poster,
+            description: anime.synopsis,
+            genre: anime.genres,
+            datePublished: String(anime.year),
+            productionCompany: { "@type": "Organization", name: anime.studio },
+            aggregateRating: {
+              "@type": "AggregateRating",
+              ratingValue: anime.rating,
+              bestRating: 10,
+              ratingCount: 1000,
+            },
+          }),
+        },
       ],
     };
   },

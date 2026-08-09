@@ -3,12 +3,14 @@ import { useEffect, useMemo, useState } from "react";
 import { z } from "zod";
 import { Search, SlidersHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { AnimeCard, AnimeCardSkeleton } from "@/components/site/AnimeCard";
+import { AnimeCard } from "@/components/site/AnimeCard";
 import { genres } from "@/data/anime";
 import { catalog } from "@/data/catalog";
+import { canonical } from "@/lib/site";
 
 const searchSchema = z.object({
   q: z.string().optional().default(""),
+  filter: z.string().optional().default(""),
 });
 
 export const Route = createFileRoute("/explore")({
@@ -25,16 +27,20 @@ export const Route = createFileRoute("/explore")({
         property: "og:description",
         content: "Search and filter thousands of anime by genre, studio, year, format and rating.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: canonical("/explore") }],
   }),
   component: Explore,
 });
 
 const formats = ["All", "TV", "Movie", "ONA", "OVA"] as const;
 const sorts = ["Most Popular", "Highest Rated", "Newest", "Alphabetical"] as const;
+const PAGE_SIZE = 24;
 
 function Explore() {
-  const { q } = Route.useSearch();
+  const { q, filter } = Route.useSearch();
   const [query, setQuery] = useState(q ?? "");
 
   useEffect(() => {
@@ -43,24 +49,49 @@ function Explore() {
   const [format, setFormat] = useState<(typeof formats)[number]>("All");
   const [genre, setGenre] = useState<string | null>(null);
   const [sort, setSort] = useState<(typeof sorts)[number]>("Most Popular");
+  const [visible, setVisible] = useState(PAGE_SIZE);
+
+  useEffect(() => {
+    if (filter === "trending") setSort("Most Popular");
+  }, [filter]);
+
+  useEffect(() => {
+    setVisible(PAGE_SIZE);
+  }, [query, format, genre, sort, filter]);
 
   const results = useMemo(() => {
+    const term = query.trim().toLowerCase();
     let out = catalog.filter(
       (a) =>
-        a.title.toLowerCase().includes(query.toLowerCase()) &&
+        (a.title.toLowerCase().includes(term) ||
+          a.studio.toLowerCase().includes(term) ||
+          a.genres.some((g) => g.toLowerCase().includes(term))) &&
         (format === "All" || a.format === format) &&
         (!genre || a.genres.includes(genre)),
     );
+    if (filter === "trending") {
+      out = [...out].sort((a, b) => b.rating * b.year - a.rating * a.year);
+    }
     if (sort === "Highest Rated") out = [...out].sort((a, b) => b.rating - a.rating);
     if (sort === "Newest") out = [...out].sort((a, b) => b.year - a.year);
     if (sort === "Alphabetical") out = [...out].sort((a, b) => a.title.localeCompare(b.title));
     return out;
-  }, [query, format, genre, sort]);
+  }, [query, format, genre, sort, filter]);
+
+  const shown = useMemo(() => results.slice(0, visible), [results, visible]);
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
       <h1 className="text-3xl font-bold sm:text-5xl">
-        Explore the <span className="text-aurora">catalogue</span>
+        {filter === "trending" ? (
+          <>
+            Trending <span className="text-aurora">right now</span>
+          </>
+        ) : (
+          <>
+            Explore the <span className="text-aurora">catalogue</span>
+          </>
+        )}
       </h1>
       <p className="mt-3 max-w-xl text-muted-foreground">
         Filter by genre, format and rating to find your next obsession.
@@ -78,11 +109,12 @@ function Explore() {
           />
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center gap-2">
+        <div className="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label="Format filter">
           {formats.map((f) => (
             <button
               key={f}
               onClick={() => setFormat(f)}
+              aria-pressed={format === f}
               className={`rounded-full px-4 py-1.5 text-sm transition-colors ${
                 format === f
                   ? "bg-aurora text-primary-foreground"
@@ -92,12 +124,17 @@ function Explore() {
               {f}
             </button>
           ))}
-          <span className="ml-auto flex items-center gap-2 text-sm text-muted-foreground">
+          <span
+            className="flex w-full flex-wrap items-center gap-2 text-sm text-muted-foreground sm:ml-auto sm:w-auto"
+            role="group"
+            aria-label="Sort results"
+          >
             <SlidersHorizontal className="size-4" />
             {sorts.map((s) => (
               <button
                 key={s}
                 onClick={() => setSort(s)}
+                aria-pressed={sort === s}
                 className={`rounded-full px-3 py-1.5 transition-colors ${
                   sort === s ? "text-foreground" : "hover:text-foreground"
                 }`}
@@ -108,11 +145,12 @@ function Explore() {
           </span>
         </div>
 
-        <div className="mt-4 flex flex-wrap gap-2">
+        <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Genre filter">
           {genres.map((g) => (
             <button
               key={g}
               onClick={() => setGenre(genre === g ? null : g)}
+              aria-pressed={genre === g}
               className={`rounded-full border px-3 py-1 text-xs transition-colors ${
                 genre === g
                   ? "border-primary text-primary"
@@ -124,6 +162,11 @@ function Explore() {
           ))}
         </div>
       </div>
+
+      <p className="mt-6 text-sm text-muted-foreground" role="status" aria-live="polite">
+        {results.length} {results.length === 1 ? "title" : "titles"}
+        {query.trim() ? ` for “${query.trim()}”` : ""}
+      </p>
 
       {results.length === 0 ? (
         <div className="glass mt-10 rounded-3xl p-14 text-center">
@@ -144,14 +187,24 @@ function Explore() {
           </Button>
         </div>
       ) : (
-        <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-          {results.map((a) => (
-            <AnimeCard key={a.id} anime={a} />
-          ))}
-          {Array.from({ length: 6 }).map((_, i) => (
-            <AnimeCardSkeleton key={i} />
-          ))}
-        </div>
+        <>
+          <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6">
+            {shown.map((a) => (
+              <AnimeCard key={a.id} anime={a} />
+            ))}
+          </div>
+          {visible < results.length && (
+            <div className="mt-10 flex justify-center">
+              <Button
+                variant="secondary"
+                className="rounded-full"
+                onClick={() => setVisible((v) => v + PAGE_SIZE)}
+              >
+                Load more ({results.length - visible} left)
+              </Button>
+            </div>
+          )}
+        </>
       )}
     </div>
   );

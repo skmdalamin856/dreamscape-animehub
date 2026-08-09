@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Mail, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import alaminPhoto from "@/assets/alamin.png.asset.json";
+import { canonical } from "@/lib/site";
 
 export const Route = createFileRoute("/creator")({
   head: () => ({
@@ -20,6 +21,7 @@ export const Route = createFileRoute("/creator")({
       { property: "og:type", content: "profile" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: canonical("/creator") }],
   }),
   component: Creator,
 });

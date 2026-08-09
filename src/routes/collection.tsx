@@ -1,12 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, FolderPlus, Plus, Search, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { SmartImage } from "@/components/site/SmartImage";
 import { catalog } from "@/data/catalog";
 import { useCollections } from "@/hooks/useCollections";
+import { canonical } from "@/lib/site";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/collection")({
+  validateSearch: (search: Record<string, unknown>): { action?: "create" } =>
+    search['action'] === "create" ? { action: "create" } : {},
   head: () => ({
     meta: [
       { title: "My Collections — AnimeVerse" },
@@ -20,18 +24,27 @@ export const Route = createFileRoute("/collection")({
         property: "og:description",
         content: "Create custom anime lists and keep track of everything you want to watch.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: canonical("/collection") }],
   }),
   component: CollectionPage,
 });
 
 function CollectionPage() {
+  const { action } = Route.useSearch();
   const { collections, hydrated, createCollection, removeCollection, toggleAnime } =
     useCollections();
   const [name, setName] = useState("");
   const [desc, setDesc] = useState("");
   const [activeId, setActiveId] = useState<string | null>(null);
   const [query, setQuery] = useState("");
+  const nameRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (action === "create") nameRef.current?.focus();
+  }, [action]);
 
   const active = collections.find((c) => c.id === activeId) ?? collections[0] ?? null;
 
@@ -73,11 +86,14 @@ function CollectionPage() {
               <FolderPlus className="size-4 text-primary" /> New collection
             </p>
             <input
+              ref={nameRef}
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Winter watchlist"
               aria-label="Collection name"
-              className="w-full rounded-xl bg-secondary px-3 py-2 text-sm outline-none placeholder:text-muted-foreground"
+              className={`w-full rounded-xl bg-secondary px-3 py-2 text-sm outline-none placeholder:text-muted-foreground ${
+                action === "create" ? "ring-2 ring-primary" : ""
+              }`}
             />
             <input
               value={desc}
@@ -154,13 +170,14 @@ function CollectionPage() {
                         <li key={a.id}>
                           <button
                             onClick={() => toggleAnime(active.id, a.id)}
+                            aria-pressed={added}
                             className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left hover:bg-secondary"
                           >
-                            <img
+                            <SmartImage
                               src={a.poster}
                               alt=""
-                              loading="lazy"
-                              className="h-12 w-8 rounded object-cover"
+                              className="h-12 w-8 shrink-0 rounded"
+                              aspect=""
                             />
                             <span className="flex-1 text-sm">{a.title}</span>
                             <span className="text-xs text-muted-foreground">
@@ -178,12 +195,7 @@ function CollectionPage() {
                 {items.map((a) => (
                   <article key={a.id} className="group relative overflow-hidden rounded-2xl bg-card">
                     <Link to="/anime/$id" params={{ id: a.id }}>
-                      <img
-                        src={a.poster}
-                        alt={`${a.title} poster art`}
-                        loading="lazy"
-                        className="aspect-[2/3] w-full object-cover"
-                      />
+                      <SmartImage src={a.poster} alt={`${a.title} poster art`} />
                       <div className="p-3">
                         <h3 className="line-clamp-2 text-sm font-semibold">{a.title}</h3>
                       </div>
