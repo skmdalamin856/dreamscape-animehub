@@ -171,13 +171,14 @@ function CollectionPage() {
                         <li key={a.id}>
                           <button
                             onClick={() => toggleAnime(active.id, a.id)}
+                            aria-pressed={added}
                             className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left hover:bg-secondary"
                           >
-                            <img
+                            <SmartImage
                               src={a.poster}
                               alt=""
-                              loading="lazy"
-                              className="h-12 w-8 rounded object-cover"
+                              className="h-12 w-8 shrink-0 rounded"
+                              aspect=""
                             />
                             <span className="flex-1 text-sm">{a.title}</span>
                             <span className="text-xs text-muted-foreground">
@@ -195,12 +196,7 @@ function CollectionPage() {
                 {items.map((a) => (
                   <article key={a.id} className="group relative overflow-hidden rounded-2xl bg-card">
                     <Link to="/anime/$id" params={{ id: a.id }}>
-                      <img
-                        src={a.poster}
-                        alt={`${a.title} poster art`}
-                        loading="lazy"
-                        className="aspect-[2/3] w-full object-cover"
-                      />
+                      <SmartImage src={a.poster} alt={`${a.title} poster art`} />
                       <div className="p-3">
                         <h3 className="line-clamp-2 text-sm font-semibold">{a.title}</h3>
                       </div>
