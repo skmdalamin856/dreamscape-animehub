@@ -1,9 +1,13 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, Flame, Library, Play, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AnimeCard } from "@/components/site/AnimeCard";
+import { SmartImage } from "@/components/site/SmartImage";
 import { genres, newsItems } from "@/data/anime";
 import { catalog } from "@/data/catalog";
+import { heroStats } from "@/data/stats";
+import { useAuth } from "@/hooks/useAuth";
+import { canonical, SITE_URL } from "@/lib/site";
 import hero from "@/assets/hero.jpg";
 
 export const Route = createFileRoute("/")({
@@ -19,6 +23,32 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content: "Create collections, discover anime, read news and connect with anime fans.",
+      },
+      { property: "og:type", content: "website" },
+      { property: "og:image", content: `${SITE_URL}/og-cover.jpg` },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "AnimeVerse — Your Ultimate Anime Universe" },
+      {
+        name: "twitter:description",
+        content: "Create collections, discover anime, read news and connect with anime fans.",
+      },
+      { name: "twitter:image", content: `${SITE_URL}/og-cover.jpg` },
+    ],
+    links: [{ rel: "canonical", href: canonical("/") }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: "AnimeVerse",
+          url: SITE_URL,
+          potentialAction: {
+            "@type": "SearchAction",
+            target: `${SITE_URL}/explore?q={search_term_string}`,
+            "query-input": "required name=search_term_string",
+          },
+        }),
       },
     ],
   }),
