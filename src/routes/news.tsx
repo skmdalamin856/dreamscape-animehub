@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Bookmark, Heart, MessageCircle } from "lucide-react";
 import { newsItems } from "@/data/anime";
+import { SmartImage } from "@/components/site/SmartImage";
+import { canonical } from "@/lib/site";
 
 export const Route = createFileRoute("/news")({
   head: () => ({
@@ -15,7 +17,10 @@ export const Route = createFileRoute("/news")({
         property: "og:description",
         content: "Release announcements, studio interviews, manga and industry news.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: canonical("/news") }],
   }),
   component: News,
 });
@@ -48,13 +53,14 @@ function News() {
       </div>
 
       <article className="glass glow-hover mt-10 grid gap-6 overflow-hidden rounded-3xl md:grid-cols-2">
-        <img
+        <SmartImage
           src={lead.image}
           alt=""
-          loading="lazy"
+          aspect="aspect-[4/3]"
           width={640}
           height={480}
-          className="h-64 w-full object-cover md:h-full"
+          priority
+          className="h-64 md:h-full"
         />
         <div className="flex flex-col justify-center p-6 md:p-10">
           <p className="text-xs font-semibold tracking-wide text-primary uppercase">
@@ -79,14 +85,7 @@ function News() {
       <div className="mt-8 grid gap-5 md:grid-cols-2">
         {rest.map((n) => (
           <article key={n.id} className="glass glow-hover overflow-hidden rounded-2xl">
-            <img
-              src={n.image}
-              alt=""
-              loading="lazy"
-              width={640}
-              height={360}
-              className="h-48 w-full object-cover"
-            />
+            <SmartImage src={n.image} alt="" aspect="aspect-video" width={640} height={360} />
             <div className="p-6">
               <p className="text-xs font-semibold tracking-wide text-primary uppercase">
                 {n.category} · {n.date}
