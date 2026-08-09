@@ -93,6 +93,18 @@ function Row({
 
 function Index() {
   const featured = catalog[4]!;
+  const { session } = useAuth();
+  const navigate = useNavigate();
+  const trending = catalog.slice(0, 12);
+  const topRated = [...catalog].sort((a, b) => b.rating - a.rating).slice(0, 12);
+
+  function onCreateCollection() {
+    if (session) {
+      navigate({ to: "/collection", search: { action: "create" } });
+    } else {
+      navigate({ to: "/auth", search: { mode: "login", redirect: "/collection" } });
+    }
+  }
 
   return (
     <>
@@ -102,6 +114,7 @@ function Index() {
           alt="Anime heroine overlooking a neon city skyline at night"
           width={1920}
           height={1088}
+          fetchPriority="high"
           className="animate-float absolute inset-0 h-full w-full object-cover"
         />
         <div className="absolute inset-0 bg-background/55" />
@@ -126,44 +139,43 @@ function Index() {
                 <Play className="size-4 fill-current" /> Explore Anime
               </Link>
             </Button>
-            <Button asChild size="lg" variant="secondary" className="rounded-full">
-              <Link to="/explore">
-                <Library className="size-4" /> Create Collection
-              </Link>
+            <Button
+              size="lg"
+              variant="secondary"
+              className="rounded-full"
+              onClick={onCreateCollection}
+            >
+              <Library className="size-4" /> Create Collection
             </Button>
             <Button asChild size="lg" variant="ghost" className="rounded-full">
-              <Link to="/explore">
+              <Link to="/explore" search={{ q: "", filter: "trending" }}>
                 <Flame className="size-4" /> Trending Now
               </Link>
             </Button>
           </div>
 
-          <div className="mt-14 grid max-w-2xl grid-cols-3 gap-4">
-            {[
-              ["24K+", "Anime titles"],
-              ["1.2M", "Collections built"],
-              ["380K", "Active fans"],
-            ].map(([value, label]) => (
-              <div key={label} className="glass rounded-2xl p-4">
-                <p className="font-display text-2xl font-bold">{value}</p>
+          <dl className="mt-14 grid max-w-2xl grid-cols-3 gap-3 sm:gap-4">
+            {heroStats.map(({ value, label }) => (
+              <div key={label} className="glass rounded-2xl p-3 sm:p-4">
+                <dt className="sr-only">{label}</dt>
+                <dd className="font-display text-xl font-bold sm:text-2xl">{value}</dd>
                 <p className="text-xs text-muted-foreground">{label}</p>
               </div>
             ))}
-          </div>
+          </dl>
         </div>
       </section>
 
-      <Row eyebrow="Right now" title="Trending Today" items={catalog} />
+      <Row eyebrow="Right now" title="Trending Today" items={trending} />
 
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
         <div className="glass grid gap-8 overflow-hidden rounded-3xl p-6 md:grid-cols-[300px_1fr] md:p-8">
-          <img
+          <SmartImage
             src={featured.poster}
             alt={`${featured.title} poster art`}
-            loading="lazy"
             width={640}
             height={960}
-            className="h-full w-full rounded-2xl object-cover"
+            className="rounded-2xl"
           />
           <div className="flex flex-col justify-center">
             <p className="text-xs font-semibold tracking-[0.2em] text-primary uppercase">
@@ -202,7 +214,7 @@ function Index() {
         </div>
       </section>
 
-      <Row eyebrow="Highest scored" title="Top Rated" items={[...catalog].reverse()} />
+      <Row eyebrow="Highest scored" title="Top Rated" items={topRated} />
 
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
         <h2 className="text-2xl font-bold sm:text-3xl">Popular Genres</h2>
@@ -232,14 +244,7 @@ function Index() {
         <div className="grid gap-5 md:grid-cols-3">
           {newsItems.map((n) => (
             <article key={n.id} className="glass glow-hover overflow-hidden rounded-2xl">
-              <img
-                src={n.image}
-                alt=""
-                loading="lazy"
-                width={640}
-                height={360}
-                className="h-40 w-full object-cover"
-              />
+              <SmartImage src={n.image} alt="" aspect="aspect-video" width={640} height={360} />
               <div className="p-5">
                 <p className="text-xs font-semibold tracking-wide text-primary uppercase">
                   {n.category} · {n.date}
