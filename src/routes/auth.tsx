@@ -49,7 +49,7 @@ function Auth() {
   const { session, loading } = useAuth();
 
   const setMode = (next: "login" | "signup") =>
-    navigate({ to: "/auth", search: (prev) => ({ ...prev, mode: next }) });
+    navigate({ to: "/auth", search: { mode: next, ...(redirect ? { redirect } : {}) } });
 
   const afterAuth = () =>
     navigate({ to: (redirect as "/") ?? "/", replace: true });
