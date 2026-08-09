@@ -242,7 +242,7 @@ function Index() {
           </Link>
         </div>
         <div className="grid gap-5 md:grid-cols-3">
-          {newsItems.map((n) => (
+          {newsItems.slice(0, 6).map((n) => (
             <article key={n.id} className="glass glow-hover overflow-hidden rounded-2xl">
               <SmartImage src={n.image} alt="" aspect="aspect-video" width={640} height={360} />
               <div className="p-5">
