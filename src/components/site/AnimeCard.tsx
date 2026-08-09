@@ -1,19 +1,26 @@
+import { memo } from "react";
 import { Star, Play } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import type { Anime } from "@/data/anime";
+import { SmartImage } from "@/components/site/SmartImage";
 
-export function AnimeCard({ anime }: { anime: Anime }) {
+function AnimeCardBase({ anime }: { anime: Anime }) {
   return (
     <article className="group glow-hover relative overflow-hidden rounded-2xl bg-card">
-      <Link to="/anime/$id" params={{ id: anime.id }} aria-label={`View details for ${anime.title}`}>
+      <Link
+        to="/anime/$id"
+        params={{ id: anime.id }}
+        aria-label={`View details for ${anime.title}`}
+        className="block rounded-2xl focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+      >
       <div className="relative aspect-[2/3] overflow-hidden">
-        <img
+        <SmartImage
           src={anime.poster}
           alt={`${anime.title} poster art`}
-          loading="lazy"
           width={640}
           height={960}
-          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+          className="absolute inset-0 h-full w-full"
+          imgClassName="transition-transform duration-700 group-hover:scale-110"
         />
         <div
           className="absolute inset-0 opacity-90"
@@ -42,6 +49,8 @@ export function AnimeCard({ anime }: { anime: Anime }) {
     </article>
   );
 }
+
+export const AnimeCard = memo(AnimeCardBase);
 
 export function AnimeCardSkeleton() {
   return (
